@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What Google backup saves on Android 11 and older: the user's records, reading preferences
+     and alarm times. The Bible database is kept in the no-backup folder, and the choice of
+     automatic-backup folder stays behind because it only makes sense on this phone. -->
+<full-backup-content>
+    <include domain="database" path="." />
+    <include domain="sharedpref" path="settings.xml" />
+    <include domain="sharedpref" path="alarms.xml" />
+</full-backup-content>

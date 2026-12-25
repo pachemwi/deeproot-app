@@ -1,0 +1,1920 @@
+{
+  "meta": {
+    "title": "The Bible: A Beginner's Overview",
+    "schemaVersion": 1,
+    "canon": "Protestant (66 books)",
+    "countsBasis": "King James Version chapter and verse numbering; other translations may differ by a few verses.",
+    "authorshipBasis": "Traditional Jewish and Christian attribution; scholars debate some authors and dates.",
+    "updated": "2026-11-20"
+  },
+  "overview": {
+    "nameMeaning": "\"Bible\" comes from the Greek biblia, meaning \"books\". The word traces back to Byblos, an ancient port that traded in papyrus.",
+    "summary": "The Bible is a library of 66 books that Christians believe is God's message to humanity: the story of creation, humanity's fall into sin, and God's plan to rescue people through Jesus Christ.",
+    "testamentMeaning": "\"Testament\" means covenant: a binding agreement between God and His people.",
+    "centralMessage": "God's plan to redeem humanity and restore His relationship with creation through Jesus Christ.",
+    "genres": [
+      {
+        "name": "History",
+        "description": "Accounts of people, nations and historical events"
+      },
+      {
+        "name": "Law",
+        "description": "God's instructions, commandments and regulations"
+      },
+      {
+        "name": "Poetry",
+        "description": "Songs, prayers and expressions of worship"
+      },
+      {
+        "name": "Wisdom",
+        "description": "Principles for godly and practical living"
+      },
+      {
+        "name": "Prophecy",
+        "description": "Messages from God concerning people, nations and the future"
+      },
+      {
+        "name": "Gospels",
+        "description": "Accounts of the life, ministry, death and resurrection of Jesus"
+      },
+      {
+        "name": "Letters (Epistles)",
+        "description": "Teachings and instructions to churches and individuals"
+      },
+      {
+        "name": "Apocalyptic",
+        "description": "Visions concerning God's purposes and final victory"
+      }
+    ],
+    "storyStages": [
+      {
+        "order": 1,
+        "name": "Creation",
+        "summary": "God created everything and made humanity in His image.",
+        "reference": "Genesis 1-2"
+      },
+      {
+        "order": 2,
+        "name": "The Fall",
+        "summary": "Sin entered the world through disobedience, separating humanity from God.",
+        "reference": "Genesis 3"
+      },
+      {
+        "order": 3,
+        "name": "Promise",
+        "summary": "God called Abraham, formed Israel and promised a coming Messiah.",
+        "reference": "Genesis 12 onwards"
+      },
+      {
+        "order": 4,
+        "name": "Redemption",
+        "summary": "Jesus lived a sinless life, died and rose again, bringing forgiveness and reconciliation.",
+        "reference": "The Gospels"
+      },
+      {
+        "order": 5,
+        "name": "The Church",
+        "summary": "The Holy Spirit empowers believers to spread the gospel to the nations.",
+        "reference": "Acts and the Epistles"
+      },
+      {
+        "order": 6,
+        "name": "Restoration",
+        "summary": "God will defeat evil, end death and make a new heaven and new earth.",
+        "reference": "Revelation 21-22"
+      }
+    ]
+  },
+  "authorship": {
+    "summary": "About 40 human authors wrote the Bible over roughly 1,500 years (c. 1400 BC to c. AD 95). Christians believe God guided them all, so He is the ultimate author.",
+    "writerBackgrounds": [
+      "Kings: David, Solomon",
+      "Prophets: Isaiah, Jeremiah, Ezekiel",
+      "Shepherds and farmers: David, Amos",
+      "Fishermen: Peter, John",
+      "A doctor: Luke",
+      "A tax collector: Matthew",
+      "A tentmaker: Paul",
+      "Priests and scribes: Ezra",
+      "Government officials: Daniel, Nehemiah"
+    ],
+    "languages": [
+      {
+        "name": "Hebrew",
+        "where": "Most of the Old Testament"
+      },
+      {
+        "name": "Aramaic",
+        "where": "Daniel 2:4-7:28, Ezra 4:8-6:18 and 7:12-26, Jeremiah 10:11"
+      },
+      {
+        "name": "Greek",
+        "where": "The whole New Testament (Koine Greek)"
+      }
+    ],
+    "continents": [
+      "Asia",
+      "Africa",
+      "Europe"
+    ],
+    "authors": [
+      {
+        "name": "Moses",
+        "role": "Prophet and leader of the Exodus",
+        "testament": "OT",
+        "books": [
+          "genesis",
+          "exodus",
+          "leviticus",
+          "numbers",
+          "deuteronomy"
+        ],
+        "also": "Psalm 90"
+      },
+      {
+        "name": "Joshua",
+        "role": "Moses' successor",
+        "testament": "OT",
+        "books": [
+          "joshua"
+        ]
+      },
+      {
+        "name": "Samuel",
+        "role": "Prophet and last judge",
+        "testament": "OT",
+        "books": [
+          "judges",
+          "ruth",
+          "1-samuel"
+        ],
+        "also": "Traditional attribution"
+      },
+      {
+        "name": "Ezra",
+        "role": "Priest and scribe",
+        "testament": "OT",
+        "books": [
+          "ezra",
+          "1-chronicles",
+          "2-chronicles"
+        ]
+      },
+      {
+        "name": "Nehemiah",
+        "role": "Governor of Jerusalem",
+        "testament": "OT",
+        "books": [
+          "nehemiah"
+        ]
+      },
+      {
+        "name": "David",
+        "role": "Shepherd, then king of Israel",
+        "testament": "OT",
+        "books": [
+          "psalms"
+        ],
+        "also": "About 73 Psalms"
+      },
+      {
+        "name": "Solomon",
+        "role": "King, David's son",
+        "testament": "OT",
+        "books": [
+          "proverbs",
+          "ecclesiastes",
+          "song-of-songs"
+        ],
+        "also": "Psalms 72 and 127"
+      },
+      {
+        "name": "Isaiah",
+        "role": "Prophet in Jerusalem",
+        "testament": "OT",
+        "books": [
+          "isaiah"
+        ]
+      },
+      {
+        "name": "Jeremiah",
+        "role": "The weeping prophet",
+        "testament": "OT",
+        "books": [
+          "jeremiah",
+          "lamentations",
+          "1-kings",
+          "2-kings"
+        ]
+      },
+      {
+        "name": "Ezekiel",
+        "role": "Priest and prophet in exile",
+        "testament": "OT",
+        "books": [
+          "ezekiel"
+        ]
+      },
+      {
+        "name": "Daniel",
+        "role": "Official in Babylon",
+        "testament": "OT",
+        "books": [
+          "daniel"
+        ]
+      },
+      {
+        "name": "The Minor Prophets",
+        "role": "Twelve prophets, each wrote the book named after him",
+        "testament": "OT",
+        "books": [
+          "hosea",
+          "joel",
+          "amos",
+          "obadiah",
+          "jonah",
+          "micah",
+          "nahum",
+          "habakkuk",
+          "zephaniah",
+          "haggai",
+          "zechariah",
+          "malachi"
+        ]
+      },
+      {
+        "name": "Matthew (Levi)",
+        "role": "Tax collector, one of the 12 apostles",
+        "testament": "NT",
+        "books": [
+          "matthew"
+        ]
+      },
+      {
+        "name": "Mark (John Mark)",
+        "role": "Companion of Peter and Paul",
+        "testament": "NT",
+        "books": [
+          "mark"
+        ]
+      },
+      {
+        "name": "Luke",
+        "role": "Doctor, companion of Paul",
+        "testament": "NT",
+        "books": [
+          "luke",
+          "acts"
+        ]
+      },
+      {
+        "name": "John",
+        "role": "Fisherman, one of the 12 apostles",
+        "testament": "NT",
+        "books": [
+          "john",
+          "1-john",
+          "2-john",
+          "3-john",
+          "revelation"
+        ]
+      },
+      {
+        "name": "Paul (Saul)",
+        "role": "Former persecutor, apostle to the Gentiles",
+        "testament": "NT",
+        "books": [
+          "romans",
+          "1-corinthians",
+          "2-corinthians",
+          "galatians",
+          "ephesians",
+          "philippians",
+          "colossians",
+          "1-thessalonians",
+          "2-thessalonians",
+          "1-timothy",
+          "2-timothy",
+          "titus",
+          "philemon"
+        ]
+      },
+      {
+        "name": "Peter (Simon)",
+        "role": "Fisherman, leader of the 12 apostles",
+        "testament": "NT",
+        "books": [
+          "1-peter",
+          "2-peter"
+        ]
+      },
+      {
+        "name": "James",
+        "role": "Brother of Jesus, leader in Jerusalem",
+        "testament": "NT",
+        "books": [
+          "james"
+        ]
+      },
+      {
+        "name": "Jude",
+        "role": "Brother of Jesus and of James",
+        "testament": "NT",
+        "books": [
+          "jude"
+        ]
+      },
+      {
+        "name": "Unknown",
+        "role": "Author not named in the text",
+        "testament": "both",
+        "books": [
+          "job",
+          "esther",
+          "2-samuel",
+          "hebrews"
+        ]
+      }
+    ]
+  },
+  "inspiration": {
+    "summary": "Christians believe the Bible is God's own message. God guided its human writers: they wrote in their own words and styles, yet what they wrote is what God intended.",
+    "keyVerse": {
+      "reference": "2 Timothy 3:16-17",
+      "point": "All Scripture is God-breathed (Greek theopneustos) and equips believers for every good work."
+    },
+    "truths": [
+      {
+        "title": "God is the ultimate source",
+        "text": "People physically wrote the books, but God is the source of the message."
+      },
+      {
+        "title": "The Holy Spirit guided the writers",
+        "text": "Prophecy did not come from human will; people spoke from God as they were carried along by the Holy Spirit.",
+        "reference": "2 Peter 1:20-21"
+      },
+      {
+        "title": "The Bible carries God's authority",
+        "text": "Because it comes from God, it is the foundation for Christian faith, teaching and conduct."
+      },
+      {
+        "title": "God's Word transforms lives",
+        "text": "It corrects, builds godly character and equips believers for good works."
+      }
+    ],
+    "reasons": [
+      {
+        "title": "The Bible says so about itself",
+        "text": "Phrases like \"Thus says the LORD\" appear hundreds of times in the Old Testament.",
+        "references": [
+          "2 Timothy 3:16",
+          "2 Peter 1:20-21"
+        ]
+      },
+      {
+        "title": "Jesus treated it as God's Word",
+        "text": "He quoted the Old Testament as final authority and promised the Spirit would guide His apostles into truth.",
+        "references": [
+          "John 10:35",
+          "John 14:26",
+          "John 16:13"
+        ]
+      },
+      {
+        "title": "Fulfilled prophecy",
+        "text": "Passages written centuries earlier describe the Messiah: born in Bethlehem, suffering for others' sins, pierced.",
+        "references": [
+          "Micah 5:2",
+          "Isaiah 53",
+          "Psalm 22",
+          "Zechariah 12:10"
+        ]
+      },
+      {
+        "title": "Unity across 1,500 years",
+        "text": "About 40 writers tell one consistent story of creation, fall, redemption and restoration, centred on Jesus.",
+        "references": []
+      },
+      {
+        "title": "Careful preservation",
+        "text": "The Dead Sea Scrolls (found 1947) include an Isaiah scroll about 1,000 years older than copies known before, almost unchanged. The New Testament survives in over 5,000 Greek manuscripts.",
+        "references": []
+      },
+      {
+        "title": "History and archaeology",
+        "text": "Many places, rulers and customs named in the Bible have been confirmed, such as the Pool of Siloam and an inscription naming Pontius Pilate.",
+        "references": []
+      },
+      {
+        "title": "Changed lives",
+        "text": "Believers point to the Bible's power to convict, comfort and transform people.",
+        "references": [
+          "Hebrews 4:12"
+        ]
+      }
+    ],
+    "scripturesAboutTheWord": [
+      {
+        "reference": "2 Timothy 3:16-17",
+        "teaches": "Scripture is God-breathed and equips us for every good work"
+      },
+      {
+        "reference": "Hebrews 4:12",
+        "teaches": "God's Word is living and active"
+      },
+      {
+        "reference": "Psalm 119:105",
+        "teaches": "God's Word is a lamp and a light for our path"
+      },
+      {
+        "reference": "John 17:17",
+        "teaches": "God's Word is truth"
+      },
+      {
+        "reference": "Romans 15:4",
+        "teaches": "Scripture gives encouragement and hope"
+      },
+      {
+        "reference": "Joshua 1:8",
+        "teaches": "Meditate on God's Word day and night"
+      },
+      {
+        "reference": "Matthew 4:4",
+        "teaches": "We live by every word that comes from God"
+      },
+      {
+        "reference": "Isaiah 40:8",
+        "teaches": "God's Word endures forever"
+      }
+    ],
+    "livingVsWrittenWord": "Jesus is called \"the Word\" (John 1:1, 14): He is the living Word, the eternal Son of God. The Bible is God's written Word, and it testifies about Him (John 5:39).",
+    "faithNote": "Accepting the Bible as God's Word is ultimately a matter of faith; Christians believe the Holy Spirit confirms its truth. Other faiths and sceptics view it differently."
+  },
+  "stats": {
+    "testaments": [
+      {
+        "id": "OT",
+        "name": "Old Testament",
+        "books": 39,
+        "chapters": 929,
+        "verses": 23145,
+        "wordsApprox": 602600,
+        "written": "c. 1400-430 BC",
+        "language": "Hebrew (some Aramaic)",
+        "summary": "Creation, Israel, the Law, covenant and promises of the Messiah."
+      },
+      {
+        "id": "NT",
+        "name": "New Testament",
+        "books": 27,
+        "chapters": 260,
+        "verses": 7957,
+        "wordsApprox": 180500,
+        "written": "c. AD 45-95",
+        "language": "Greek",
+        "summary": "Jesus Christ, the New Covenant, the Church and the hope of eternity."
+      }
+    ],
+    "total": {
+      "books": 66,
+      "chapters": 1189,
+      "verses": 31102,
+      "wordsApprox": 783100,
+      "authorsApprox": 40,
+      "yearsApprox": 1500
+    },
+    "records": [
+      {
+        "id": "longest_chapter",
+        "label": "Longest chapter",
+        "answer": "Psalm 119",
+        "detail": "176 verses; an acrostic on God's Word, 8 verses for each of the 22 Hebrew letters"
+      },
+      {
+        "id": "shortest_chapter",
+        "label": "Shortest chapter",
+        "answer": "Psalm 117",
+        "detail": "2 verses"
+      },
+      {
+        "id": "middle_chapter",
+        "label": "Middle chapter",
+        "answer": "Psalm 117",
+        "detail": "594 chapters before it and 594 after"
+      },
+      {
+        "id": "longest_verse",
+        "label": "Longest verse",
+        "answer": "Esther 8:9",
+        "detail": "About 90 words in the KJV"
+      },
+      {
+        "id": "shortest_verse_en",
+        "label": "Shortest verse (English)",
+        "answer": "John 11:35",
+        "detail": "\"Jesus wept.\""
+      },
+      {
+        "id": "shortest_verse_gk",
+        "label": "Shortest verse (Greek)",
+        "answer": "1 Thessalonians 5:16",
+        "detail": "\"Rejoice always.\""
+      },
+      {
+        "id": "longest_book_chapters",
+        "label": "Longest book (chapters)",
+        "answer": "Psalms",
+        "detail": "150 chapters"
+      },
+      {
+        "id": "longest_book_words",
+        "label": "Longest book (words)",
+        "answer": "Jeremiah",
+        "detail": "About 42,000 words in the KJV"
+      },
+      {
+        "id": "shortest_book",
+        "label": "Shortest book",
+        "answer": "3 John",
+        "detail": "About 300 words; 2 John has fewer verses (13)"
+      },
+      {
+        "id": "shortest_ot_book",
+        "label": "Shortest Old Testament book",
+        "answer": "Obadiah",
+        "detail": "1 chapter, 21 verses"
+      },
+      {
+        "id": "one_chapter_books",
+        "label": "One-chapter books",
+        "answer": "Obadiah, Philemon, 2 John, 3 John, Jude",
+        "detail": "5 books"
+      },
+      {
+        "id": "most_books_author",
+        "label": "Most books by one author",
+        "answer": "Paul",
+        "detail": "13 New Testament letters"
+      },
+      {
+        "id": "most_words_nt_author",
+        "label": "Most words by one New Testament author",
+        "answer": "Luke",
+        "detail": "Luke and Acts, over a quarter of the New Testament"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "law",
+      "testament": "OT",
+      "order": 1,
+      "name": "Law (Pentateuch / Torah)",
+      "summary": "Creation, the patriarchs, the Exodus from Egypt and God's law given at Sinai.",
+      "bookCount": 5,
+      "chapters": 187,
+      "verses": 5852,
+      "bookIds": [
+        "genesis",
+        "exodus",
+        "leviticus",
+        "numbers",
+        "deuteronomy"
+      ]
+    },
+    {
+      "id": "ot_history",
+      "testament": "OT",
+      "order": 2,
+      "name": "History",
+      "summary": "Israel enters the promised land; its judges and kings; exile and return.",
+      "bookCount": 12,
+      "chapters": 249,
+      "verses": 7018,
+      "bookIds": [
+        "joshua",
+        "judges",
+        "ruth",
+        "1-samuel",
+        "2-samuel",
+        "1-kings",
+        "2-kings",
+        "1-chronicles",
+        "2-chronicles",
+        "ezra",
+        "nehemiah",
+        "esther"
+      ]
+    },
+    {
+      "id": "poetry_wisdom",
+      "testament": "OT",
+      "order": 3,
+      "name": "Poetry and Wisdom",
+      "summary": "Songs, prayers, wisdom and reflections on life, suffering, love and the fear of God.",
+      "bookCount": 5,
+      "chapters": 243,
+      "verses": 4785,
+      "bookIds": [
+        "job",
+        "psalms",
+        "proverbs",
+        "ecclesiastes",
+        "song-of-songs"
+      ]
+    },
+    {
+      "id": "major_prophets",
+      "testament": "OT",
+      "order": 4,
+      "name": "Major Prophets",
+      "summary": "Longer prophetic books calling Israel back to God and foretelling the Messiah. 'Major' refers to length, not importance.",
+      "bookCount": 5,
+      "chapters": 183,
+      "verses": 4440,
+      "bookIds": [
+        "isaiah",
+        "jeremiah",
+        "lamentations",
+        "ezekiel",
+        "daniel"
+      ]
+    },
+    {
+      "id": "minor_prophets",
+      "testament": "OT",
+      "order": 5,
+      "name": "Minor Prophets",
+      "summary": "Twelve shorter prophetic books. 'Minor' means shorter, not less important.",
+      "bookCount": 12,
+      "chapters": 67,
+      "verses": 1050,
+      "bookIds": [
+        "hosea",
+        "joel",
+        "amos",
+        "obadiah",
+        "jonah",
+        "micah",
+        "nahum",
+        "habakkuk",
+        "zephaniah",
+        "haggai",
+        "zechariah",
+        "malachi"
+      ]
+    },
+    {
+      "id": "gospels",
+      "testament": "NT",
+      "order": 1,
+      "name": "Gospels",
+      "summary": "Four accounts of the life, teaching, death and resurrection of Jesus. Matthew, Mark and Luke are the Synoptic Gospels.",
+      "bookCount": 4,
+      "chapters": 89,
+      "verses": 3779,
+      "bookIds": [
+        "matthew",
+        "mark",
+        "luke",
+        "john"
+      ]
+    },
+    {
+      "id": "nt_history",
+      "testament": "NT",
+      "order": 2,
+      "name": "History",
+      "summary": "Acts: the Holy Spirit comes and the church spreads from Jerusalem to Rome.",
+      "bookCount": 1,
+      "chapters": 28,
+      "verses": 1007,
+      "bookIds": [
+        "acts"
+      ]
+    },
+    {
+      "id": "pauline_letters",
+      "testament": "NT",
+      "order": 3,
+      "name": "Paul's Letters (Pauline Epistles)",
+      "summary": "Letters from the apostle Paul on doctrine, salvation, church life and Christian conduct.",
+      "bookCount": 13,
+      "chapters": 87,
+      "verses": 2033,
+      "bookIds": [
+        "romans",
+        "1-corinthians",
+        "2-corinthians",
+        "galatians",
+        "ephesians",
+        "philippians",
+        "colossians",
+        "1-thessalonians",
+        "2-thessalonians",
+        "1-timothy",
+        "2-timothy",
+        "titus",
+        "philemon"
+      ]
+    },
+    {
+      "id": "general_letters",
+      "testament": "NT",
+      "order": 4,
+      "name": "General Letters (General Epistles)",
+      "summary": "Letters to the wider church on faith, perseverance, holiness and love.",
+      "bookCount": 8,
+      "chapters": 34,
+      "verses": 734,
+      "bookIds": [
+        "hebrews",
+        "james",
+        "1-peter",
+        "2-peter",
+        "1-john",
+        "2-john",
+        "3-john",
+        "jude"
+      ]
+    },
+    {
+      "id": "prophecy",
+      "testament": "NT",
+      "order": 5,
+      "name": "Prophecy (Apocalyptic)",
+      "summary": "Revelation: Christ's final victory, judgment and the new heaven and new earth.",
+      "bookCount": 1,
+      "chapters": 22,
+      "verses": 404,
+      "bookIds": [
+        "revelation"
+      ]
+    }
+  ],
+  "books": [
+    {
+      "id": "genesis",
+      "order": 1,
+      "name": "Genesis",
+      "usfm": "GEN",
+      "testament": "OT",
+      "testamentOrder": 1,
+      "sectionId": "law",
+      "chapters": 50,
+      "verses": 1533,
+      "author": "Moses",
+      "authorNote": null
+    },
+    {
+      "id": "exodus",
+      "order": 2,
+      "name": "Exodus",
+      "usfm": "EXO",
+      "testament": "OT",
+      "testamentOrder": 2,
+      "sectionId": "law",
+      "chapters": 40,
+      "verses": 1213,
+      "author": "Moses",
+      "authorNote": null
+    },
+    {
+      "id": "leviticus",
+      "order": 3,
+      "name": "Leviticus",
+      "usfm": "LEV",
+      "testament": "OT",
+      "testamentOrder": 3,
+      "sectionId": "law",
+      "chapters": 27,
+      "verses": 859,
+      "author": "Moses",
+      "authorNote": null
+    },
+    {
+      "id": "numbers",
+      "order": 4,
+      "name": "Numbers",
+      "usfm": "NUM",
+      "testament": "OT",
+      "testamentOrder": 4,
+      "sectionId": "law",
+      "chapters": 36,
+      "verses": 1288,
+      "author": "Moses",
+      "authorNote": null
+    },
+    {
+      "id": "deuteronomy",
+      "order": 5,
+      "name": "Deuteronomy",
+      "usfm": "DEU",
+      "testament": "OT",
+      "testamentOrder": 5,
+      "sectionId": "law",
+      "chapters": 34,
+      "verses": 959,
+      "author": "Moses",
+      "authorNote": null
+    },
+    {
+      "id": "joshua",
+      "order": 6,
+      "name": "Joshua",
+      "usfm": "JOS",
+      "testament": "OT",
+      "testamentOrder": 6,
+      "sectionId": "ot_history",
+      "chapters": 24,
+      "verses": 658,
+      "author": "Joshua",
+      "authorNote": null
+    },
+    {
+      "id": "judges",
+      "order": 7,
+      "name": "Judges",
+      "usfm": "JDG",
+      "testament": "OT",
+      "testamentOrder": 7,
+      "sectionId": "ot_history",
+      "chapters": 21,
+      "verses": 618,
+      "author": "Samuel",
+      "authorNote": "Traditional attribution"
+    },
+    {
+      "id": "ruth",
+      "order": 8,
+      "name": "Ruth",
+      "usfm": "RUT",
+      "testament": "OT",
+      "testamentOrder": 8,
+      "sectionId": "ot_history",
+      "chapters": 4,
+      "verses": 85,
+      "author": "Samuel",
+      "authorNote": "Traditional attribution"
+    },
+    {
+      "id": "1-samuel",
+      "order": 9,
+      "name": "1 Samuel",
+      "usfm": "1SA",
+      "testament": "OT",
+      "testamentOrder": 9,
+      "sectionId": "ot_history",
+      "chapters": 31,
+      "verses": 810,
+      "author": "Samuel",
+      "authorNote": "Traditionally Samuel wrote part; others completed it"
+    },
+    {
+      "id": "2-samuel",
+      "order": 10,
+      "name": "2 Samuel",
+      "usfm": "2SA",
+      "testament": "OT",
+      "testamentOrder": 10,
+      "sectionId": "ot_history",
+      "chapters": 24,
+      "verses": 695,
+      "author": "Unknown",
+      "authorNote": "Records associated with Nathan and Gad"
+    },
+    {
+      "id": "1-kings",
+      "order": 11,
+      "name": "1 Kings",
+      "usfm": "1KI",
+      "testament": "OT",
+      "testamentOrder": 11,
+      "sectionId": "ot_history",
+      "chapters": 22,
+      "verses": 816,
+      "author": "Jeremiah",
+      "authorNote": "Traditional attribution"
+    },
+    {
+      "id": "2-kings",
+      "order": 12,
+      "name": "2 Kings",
+      "usfm": "2KI",
+      "testament": "OT",
+      "testamentOrder": 12,
+      "sectionId": "ot_history",
+      "chapters": 25,
+      "verses": 719,
+      "author": "Jeremiah",
+      "authorNote": "Traditional attribution"
+    },
+    {
+      "id": "1-chronicles",
+      "order": 13,
+      "name": "1 Chronicles",
+      "usfm": "1CH",
+      "testament": "OT",
+      "testamentOrder": 13,
+      "sectionId": "ot_history",
+      "chapters": 29,
+      "verses": 942,
+      "author": "Ezra",
+      "authorNote": "Traditional attribution"
+    },
+    {
+      "id": "2-chronicles",
+      "order": 14,
+      "name": "2 Chronicles",
+      "usfm": "2CH",
+      "testament": "OT",
+      "testamentOrder": 14,
+      "sectionId": "ot_history",
+      "chapters": 36,
+      "verses": 822,
+      "author": "Ezra",
+      "authorNote": "Traditional attribution"
+    },
+    {
+      "id": "ezra",
+      "order": 15,
+      "name": "Ezra",
+      "usfm": "EZR",
+      "testament": "OT",
+      "testamentOrder": 15,
+      "sectionId": "ot_history",
+      "chapters": 10,
+      "verses": 280,
+      "author": "Ezra",
+      "authorNote": null
+    },
+    {
+      "id": "nehemiah",
+      "order": 16,
+      "name": "Nehemiah",
+      "usfm": "NEH",
+      "testament": "OT",
+      "testamentOrder": 16,
+      "sectionId": "ot_history",
+      "chapters": 13,
+      "verses": 406,
+      "author": "Nehemiah",
+      "authorNote": null
+    },
+    {
+      "id": "esther",
+      "order": 17,
+      "name": "Esther",
+      "usfm": "EST",
+      "testament": "OT",
+      "testamentOrder": 17,
+      "sectionId": "ot_history",
+      "chapters": 10,
+      "verses": 167,
+      "author": "Unknown",
+      "authorNote": "Some traditions name Mordecai"
+    },
+    {
+      "id": "job",
+      "order": 18,
+      "name": "Job",
+      "usfm": "JOB",
+      "testament": "OT",
+      "testamentOrder": 18,
+      "sectionId": "poetry_wisdom",
+      "chapters": 42,
+      "verses": 1070,
+      "author": "Unknown",
+      "authorNote": "Author not named in the text"
+    },
+    {
+      "id": "psalms",
+      "order": 19,
+      "name": "Psalms",
+      "usfm": "PSA",
+      "testament": "OT",
+      "testamentOrder": 19,
+      "sectionId": "poetry_wisdom",
+      "chapters": 150,
+      "verses": 2461,
+      "author": "David and others",
+      "authorNote": "David (about 73), Asaph, sons of Korah, Solomon, Moses (Psalm 90), Heman, Ethan; many anonymous"
+    },
+    {
+      "id": "proverbs",
+      "order": 20,
+      "name": "Proverbs",
+      "usfm": "PRO",
+      "testament": "OT",
+      "testamentOrder": 20,
+      "sectionId": "poetry_wisdom",
+      "chapters": 31,
+      "verses": 915,
+      "author": "Solomon",
+      "authorNote": "Mostly Solomon; Agur (ch. 30) and King Lemuel (ch. 31)"
+    },
+    {
+      "id": "ecclesiastes",
+      "order": 21,
+      "name": "Ecclesiastes",
+      "usfm": "ECC",
+      "testament": "OT",
+      "testamentOrder": 21,
+      "sectionId": "poetry_wisdom",
+      "chapters": 12,
+      "verses": 222,
+      "author": "Solomon",
+      "authorNote": "Traditional attribution"
+    },
+    {
+      "id": "song-of-songs",
+      "order": 22,
+      "name": "Song of Songs",
+      "usfm": "SNG",
+      "testament": "OT",
+      "testamentOrder": 22,
+      "sectionId": "poetry_wisdom",
+      "chapters": 8,
+      "verses": 117,
+      "author": "Solomon",
+      "authorNote": "Also called Song of Solomon"
+    },
+    {
+      "id": "isaiah",
+      "order": 23,
+      "name": "Isaiah",
+      "usfm": "ISA",
+      "testament": "OT",
+      "testamentOrder": 23,
+      "sectionId": "major_prophets",
+      "chapters": 66,
+      "verses": 1292,
+      "author": "Isaiah",
+      "authorNote": null
+    },
+    {
+      "id": "jeremiah",
+      "order": 24,
+      "name": "Jeremiah",
+      "usfm": "JER",
+      "testament": "OT",
+      "testamentOrder": 24,
+      "sectionId": "major_prophets",
+      "chapters": 52,
+      "verses": 1364,
+      "author": "Jeremiah",
+      "authorNote": null
+    },
+    {
+      "id": "lamentations",
+      "order": 25,
+      "name": "Lamentations",
+      "usfm": "LAM",
+      "testament": "OT",
+      "testamentOrder": 25,
+      "sectionId": "major_prophets",
+      "chapters": 5,
+      "verses": 154,
+      "author": "Jeremiah",
+      "authorNote": "Traditional attribution"
+    },
+    {
+      "id": "ezekiel",
+      "order": 26,
+      "name": "Ezekiel",
+      "usfm": "EZK",
+      "testament": "OT",
+      "testamentOrder": 26,
+      "sectionId": "major_prophets",
+      "chapters": 48,
+      "verses": 1273,
+      "author": "Ezekiel",
+      "authorNote": null
+    },
+    {
+      "id": "daniel",
+      "order": 27,
+      "name": "Daniel",
+      "usfm": "DAN",
+      "testament": "OT",
+      "testamentOrder": 27,
+      "sectionId": "major_prophets",
+      "chapters": 12,
+      "verses": 357,
+      "author": "Daniel",
+      "authorNote": null
+    },
+    {
+      "id": "hosea",
+      "order": 28,
+      "name": "Hosea",
+      "usfm": "HOS",
+      "testament": "OT",
+      "testamentOrder": 28,
+      "sectionId": "minor_prophets",
+      "chapters": 14,
+      "verses": 197,
+      "author": "Hosea",
+      "authorNote": null
+    },
+    {
+      "id": "joel",
+      "order": 29,
+      "name": "Joel",
+      "usfm": "JOL",
+      "testament": "OT",
+      "testamentOrder": 29,
+      "sectionId": "minor_prophets",
+      "chapters": 3,
+      "verses": 73,
+      "author": "Joel",
+      "authorNote": null
+    },
+    {
+      "id": "amos",
+      "order": 30,
+      "name": "Amos",
+      "usfm": "AMO",
+      "testament": "OT",
+      "testamentOrder": 30,
+      "sectionId": "minor_prophets",
+      "chapters": 9,
+      "verses": 146,
+      "author": "Amos",
+      "authorNote": null
+    },
+    {
+      "id": "obadiah",
+      "order": 31,
+      "name": "Obadiah",
+      "usfm": "OBA",
+      "testament": "OT",
+      "testamentOrder": 31,
+      "sectionId": "minor_prophets",
+      "chapters": 1,
+      "verses": 21,
+      "author": "Obadiah",
+      "authorNote": null
+    },
+    {
+      "id": "jonah",
+      "order": 32,
+      "name": "Jonah",
+      "usfm": "JON",
+      "testament": "OT",
+      "testamentOrder": 32,
+      "sectionId": "minor_prophets",
+      "chapters": 4,
+      "verses": 48,
+      "author": "Jonah",
+      "authorNote": "Traditional attribution"
+    },
+    {
+      "id": "micah",
+      "order": 33,
+      "name": "Micah",
+      "usfm": "MIC",
+      "testament": "OT",
+      "testamentOrder": 33,
+      "sectionId": "minor_prophets",
+      "chapters": 7,
+      "verses": 105,
+      "author": "Micah",
+      "authorNote": null
+    },
+    {
+      "id": "nahum",
+      "order": 34,
+      "name": "Nahum",
+      "usfm": "NAM",
+      "testament": "OT",
+      "testamentOrder": 34,
+      "sectionId": "minor_prophets",
+      "chapters": 3,
+      "verses": 47,
+      "author": "Nahum",
+      "authorNote": null
+    },
+    {
+      "id": "habakkuk",
+      "order": 35,
+      "name": "Habakkuk",
+      "usfm": "HAB",
+      "testament": "OT",
+      "testamentOrder": 35,
+      "sectionId": "minor_prophets",
+      "chapters": 3,
+      "verses": 56,
+      "author": "Habakkuk",
+      "authorNote": null
+    },
+    {
+      "id": "zephaniah",
+      "order": 36,
+      "name": "Zephaniah",
+      "usfm": "ZEP",
+      "testament": "OT",
+      "testamentOrder": 36,
+      "sectionId": "minor_prophets",
+      "chapters": 3,
+      "verses": 53,
+      "author": "Zephaniah",
+      "authorNote": null
+    },
+    {
+      "id": "haggai",
+      "order": 37,
+      "name": "Haggai",
+      "usfm": "HAG",
+      "testament": "OT",
+      "testamentOrder": 37,
+      "sectionId": "minor_prophets",
+      "chapters": 2,
+      "verses": 38,
+      "author": "Haggai",
+      "authorNote": null
+    },
+    {
+      "id": "zechariah",
+      "order": 38,
+      "name": "Zechariah",
+      "usfm": "ZEC",
+      "testament": "OT",
+      "testamentOrder": 38,
+      "sectionId": "minor_prophets",
+      "chapters": 14,
+      "verses": 211,
+      "author": "Zechariah",
+      "authorNote": null
+    },
+    {
+      "id": "malachi",
+      "order": 39,
+      "name": "Malachi",
+      "usfm": "MAL",
+      "testament": "OT",
+      "testamentOrder": 39,
+      "sectionId": "minor_prophets",
+      "chapters": 4,
+      "verses": 55,
+      "author": "Malachi",
+      "authorNote": null
+    },
+    {
+      "id": "matthew",
+      "order": 40,
+      "name": "Matthew",
+      "usfm": "MAT",
+      "testament": "NT",
+      "testamentOrder": 1,
+      "sectionId": "gospels",
+      "chapters": 28,
+      "verses": 1071,
+      "author": "Matthew",
+      "authorNote": null
+    },
+    {
+      "id": "mark",
+      "order": 41,
+      "name": "Mark",
+      "usfm": "MRK",
+      "testament": "NT",
+      "testamentOrder": 2,
+      "sectionId": "gospels",
+      "chapters": 16,
+      "verses": 678,
+      "author": "Mark",
+      "authorNote": null
+    },
+    {
+      "id": "luke",
+      "order": 42,
+      "name": "Luke",
+      "usfm": "LUK",
+      "testament": "NT",
+      "testamentOrder": 3,
+      "sectionId": "gospels",
+      "chapters": 24,
+      "verses": 1151,
+      "author": "Luke",
+      "authorNote": null
+    },
+    {
+      "id": "john",
+      "order": 43,
+      "name": "John",
+      "usfm": "JHN",
+      "testament": "NT",
+      "testamentOrder": 4,
+      "sectionId": "gospels",
+      "chapters": 21,
+      "verses": 879,
+      "author": "John",
+      "authorNote": null
+    },
+    {
+      "id": "acts",
+      "order": 44,
+      "name": "Acts",
+      "usfm": "ACT",
+      "testament": "NT",
+      "testamentOrder": 5,
+      "sectionId": "nt_history",
+      "chapters": 28,
+      "verses": 1007,
+      "author": "Luke",
+      "authorNote": null
+    },
+    {
+      "id": "romans",
+      "order": 45,
+      "name": "Romans",
+      "usfm": "ROM",
+      "testament": "NT",
+      "testamentOrder": 6,
+      "sectionId": "pauline_letters",
+      "chapters": 16,
+      "verses": 433,
+      "author": "Paul",
+      "authorNote": null
+    },
+    {
+      "id": "1-corinthians",
+      "order": 46,
+      "name": "1 Corinthians",
+      "usfm": "1CO",
+      "testament": "NT",
+      "testamentOrder": 7,
+      "sectionId": "pauline_letters",
+      "chapters": 16,
+      "verses": 437,
+      "author": "Paul",
+      "authorNote": null
+    },
+    {
+      "id": "2-corinthians",
+      "order": 47,
+      "name": "2 Corinthians",
+      "usfm": "2CO",
+      "testament": "NT",
+      "testamentOrder": 8,
+      "sectionId": "pauline_letters",
+      "chapters": 13,
+      "verses": 257,
+      "author": "Paul",
+      "authorNote": null
+    },
+    {
+      "id": "galatians",
+      "order": 48,
+      "name": "Galatians",
+      "usfm": "GAL",
+      "testament": "NT",
+      "testamentOrder": 9,
+      "sectionId": "pauline_letters",
+      "chapters": 6,
+      "verses": 149,
+      "author": "Paul",
+      "authorNote": null
+    },
+    {
+      "id": "ephesians",
+      "order": 49,
+      "name": "Ephesians",
+      "usfm": "EPH",
+      "testament": "NT",
+      "testamentOrder": 10,
+      "sectionId": "pauline_letters",
+      "chapters": 6,
+      "verses": 155,
+      "author": "Paul",
+      "authorNote": null
+    },
+    {
+      "id": "philippians",
+      "order": 50,
+      "name": "Philippians",
+      "usfm": "PHP",
+      "testament": "NT",
+      "testamentOrder": 11,
+      "sectionId": "pauline_letters",
+      "chapters": 4,
+      "verses": 104,
+      "author": "Paul",
+      "authorNote": null
+    },
+    {
+      "id": "colossians",
+      "order": 51,
+      "name": "Colossians",
+      "usfm": "COL",
+      "testament": "NT",
+      "testamentOrder": 12,
+      "sectionId": "pauline_letters",
+      "chapters": 4,
+      "verses": 95,
+      "author": "Paul",
+      "authorNote": null
+    },
+    {
+      "id": "1-thessalonians",
+      "order": 52,
+      "name": "1 Thessalonians",
+      "usfm": "1TH",
+      "testament": "NT",
+      "testamentOrder": 13,
+      "sectionId": "pauline_letters",
+      "chapters": 5,
+      "verses": 89,
+      "author": "Paul",
+      "authorNote": null
+    },
+    {
+      "id": "2-thessalonians",
+      "order": 53,
+      "name": "2 Thessalonians",
+      "usfm": "2TH",
+      "testament": "NT",
+      "testamentOrder": 14,
+      "sectionId": "pauline_letters",
+      "chapters": 3,
+      "verses": 47,
+      "author": "Paul",
+      "authorNote": null
+    },
+    {
+      "id": "1-timothy",
+      "order": 54,
+      "name": "1 Timothy",
+      "usfm": "1TI",
+      "testament": "NT",
+      "testamentOrder": 15,
+      "sectionId": "pauline_letters",
+      "chapters": 6,
+      "verses": 113,
+      "author": "Paul",
+      "authorNote": null
+    },
+    {
+      "id": "2-timothy",
+      "order": 55,
+      "name": "2 Timothy",
+      "usfm": "2TI",
+      "testament": "NT",
+      "testamentOrder": 16,
+      "sectionId": "pauline_letters",
+      "chapters": 4,
+      "verses": 83,
+      "author": "Paul",
+      "authorNote": null
+    },
+    {
+      "id": "titus",
+      "order": 56,
+      "name": "Titus",
+      "usfm": "TIT",
+      "testament": "NT",
+      "testamentOrder": 17,
+      "sectionId": "pauline_letters",
+      "chapters": 3,
+      "verses": 46,
+      "author": "Paul",
+      "authorNote": null
+    },
+    {
+      "id": "philemon",
+      "order": 57,
+      "name": "Philemon",
+      "usfm": "PHM",
+      "testament": "NT",
+      "testamentOrder": 18,
+      "sectionId": "pauline_letters",
+      "chapters": 1,
+      "verses": 25,
+      "author": "Paul",
+      "authorNote": null
+    },
+    {
+      "id": "hebrews",
+      "order": 58,
+      "name": "Hebrews",
+      "usfm": "HEB",
+      "testament": "NT",
+      "testamentOrder": 19,
+      "sectionId": "general_letters",
+      "chapters": 13,
+      "verses": 303,
+      "author": "Unknown",
+      "authorNote": "Paul, Barnabas and Apollos have been suggested"
+    },
+    {
+      "id": "james",
+      "order": 59,
+      "name": "James",
+      "usfm": "JAS",
+      "testament": "NT",
+      "testamentOrder": 20,
+      "sectionId": "general_letters",
+      "chapters": 5,
+      "verses": 108,
+      "author": "James",
+      "authorNote": null
+    },
+    {
+      "id": "1-peter",
+      "order": 60,
+      "name": "1 Peter",
+      "usfm": "1PE",
+      "testament": "NT",
+      "testamentOrder": 21,
+      "sectionId": "general_letters",
+      "chapters": 5,
+      "verses": 105,
+      "author": "Peter",
+      "authorNote": null
+    },
+    {
+      "id": "2-peter",
+      "order": 61,
+      "name": "2 Peter",
+      "usfm": "2PE",
+      "testament": "NT",
+      "testamentOrder": 22,
+      "sectionId": "general_letters",
+      "chapters": 3,
+      "verses": 61,
+      "author": "Peter",
+      "authorNote": null
+    },
+    {
+      "id": "1-john",
+      "order": 62,
+      "name": "1 John",
+      "usfm": "1JN",
+      "testament": "NT",
+      "testamentOrder": 23,
+      "sectionId": "general_letters",
+      "chapters": 5,
+      "verses": 105,
+      "author": "John",
+      "authorNote": null
+    },
+    {
+      "id": "2-john",
+      "order": 63,
+      "name": "2 John",
+      "usfm": "2JN",
+      "testament": "NT",
+      "testamentOrder": 24,
+      "sectionId": "general_letters",
+      "chapters": 1,
+      "verses": 13,
+      "author": "John",
+      "authorNote": null
+    },
+    {
+      "id": "3-john",
+      "order": 64,
+      "name": "3 John",
+      "usfm": "3JN",
+      "testament": "NT",
+      "testamentOrder": 25,
+      "sectionId": "general_letters",
+      "chapters": 1,
+      "verses": 14,
+      "author": "John",
+      "authorNote": null
+    },
+    {
+      "id": "jude",
+      "order": 65,
+      "name": "Jude",
+      "usfm": "JUD",
+      "testament": "NT",
+      "testamentOrder": 26,
+      "sectionId": "general_letters",
+      "chapters": 1,
+      "verses": 25,
+      "author": "Jude",
+      "authorNote": null
+    },
+    {
+      "id": "revelation",
+      "order": 66,
+      "name": "Revelation",
+      "usfm": "REV",
+      "testament": "NT",
+      "testamentOrder": 27,
+      "sectionId": "prophecy",
+      "chapters": 22,
+      "verses": 404,
+      "author": "John",
+      "authorNote": null
+    }
+  ],
+  "datingMilestones": [
+    {
+      "label": "Oldest book (possibly)",
+      "bookIds": [
+        "job"
+      ],
+      "approxDate": "Uncertain, perhaps before 1400 BC",
+      "why": "Set in the age of the patriarchs, with no mention of Moses' law"
+    },
+    {
+      "label": "Oldest books (traditional)",
+      "bookIds": [
+        "genesis",
+        "exodus",
+        "leviticus",
+        "numbers",
+        "deuteronomy"
+      ],
+      "approxDate": "c. 1440-1400 BC",
+      "why": "Written by Moses during and after the Exodus"
+    },
+    {
+      "label": "Last Old Testament book",
+      "bookIds": [
+        "malachi"
+      ],
+      "approxDate": "c. 430 BC",
+      "why": "Followed by about 400 'silent years'"
+    },
+    {
+      "label": "Earliest New Testament books",
+      "bookIds": [
+        "james",
+        "galatians",
+        "1-thessalonians"
+      ],
+      "approxDate": "c. AD 45-51",
+      "why": "Written within 20 years of the resurrection"
+    },
+    {
+      "label": "Earliest Gospel",
+      "bookIds": [
+        "mark"
+      ],
+      "approxDate": "c. AD 55-65",
+      "why": "Most scholars agree Mark came first"
+    },
+    {
+      "label": "Newest book",
+      "bookIds": [
+        "revelation"
+      ],
+      "approxDate": "c. AD 95",
+      "why": "Written by John in exile on Patmos (Revelation 1:9)"
+    }
+  ],
+  "chapterVerseHistory": [
+    {
+      "year": "c. 1227",
+      "event": "Stephen Langton divides the Bible into the chapters used today"
+    },
+    {
+      "year": "1551",
+      "event": "Robert Estienne (Stephanus) adds New Testament verse numbers"
+    },
+    {
+      "year": "1555",
+      "event": "Complete Bible published with chapter and verse divisions"
+    },
+    {
+      "year": "1560",
+      "event": "Geneva Bible: the first full English Bible with numbered verses"
+    }
+  ],
+  "canons": [
+    {
+      "tradition": "Protestant",
+      "books": "66"
+    },
+    {
+      "tradition": "Roman Catholic",
+      "books": "73",
+      "note": "Adds Tobit, Judith, Wisdom of Solomon, Sirach, Baruch, 1-2 Maccabees, and additions to Esther and Daniel"
+    },
+    {
+      "tradition": "Eastern Orthodox",
+      "books": "About 76, depending on the church"
+    }
+  ],
+  "beginnerReadingPlan": [
+    {
+      "order": 1,
+      "bookId": "john",
+      "why": "Understand who Jesus is and why He came"
+    },
+    {
+      "order": 2,
+      "bookId": "mark",
+      "why": "A short, fast-moving account of Jesus' ministry"
+    },
+    {
+      "order": 3,
+      "bookId": "luke",
+      "why": "The life and ministry of Jesus in detail"
+    },
+    {
+      "order": 4,
+      "bookId": "acts",
+      "why": "The birth of the Church and the work of the Holy Spirit"
+    },
+    {
+      "order": 5,
+      "bookId": "genesis",
+      "why": "Creation, sin, Abraham and God's promises"
+    },
+    {
+      "order": 6,
+      "bookId": "exodus",
+      "why": "Deliverance, covenant and the Law"
+    },
+    {
+      "order": 7,
+      "bookId": "romans",
+      "why": "Salvation, grace, faith and righteousness"
+    },
+    {
+      "order": 8,
+      "bookId": "ephesians",
+      "why": "Our identity and position in Christ"
+    },
+    {
+      "order": 9,
+      "bookId": "james",
+      "why": "Practical Christian living"
+    },
+    {
+      "order": 10,
+      "bookId": "psalms",
+      "why": "Prayer, worship and trust in God"
+    },
+    {
+      "order": 11,
+      "bookId": "proverbs",
+      "why": "Wisdom and godly character"
+    },
+    {
+      "order": 12,
+      "bookId": "revelation",
+      "why": "God's final victory and the hope of eternity"
+    }
+  ],
+  "readingTips": [
+    "Use an easy modern translation such as the NLT, NIV or ESV.",
+    "Read a little every day; 10 to 15 minutes is enough to start.",
+    "Read in context: who is speaking, to whom, and why.",
+    "Ask: what does this teach me about God, about people, and how I should live?",
+    "Read with others in a church or Bible study group.",
+    "References are written Book Chapter:Verse; John 3:16 means John, chapter 3, verse 16."
+  ],
+  "studyMethods": [
+    {
+      "id": "soap",
+      "name": "SOAP",
+      "steps": [
+        {
+          "letter": "S",
+          "name": "Scripture",
+          "prompt": "Read the passage. Write down a verse that speaks to you and read its context."
+        },
+        {
+          "letter": "O",
+          "name": "Observation",
+          "prompt": "What is happening? What does it reveal about God? What promises, warnings or principles do you see?"
+        },
+        {
+          "letter": "A",
+          "name": "Application",
+          "prompt": "How does this apply to your life? What will you do differently?"
+        },
+        {
+          "letter": "P",
+          "name": "Prayer",
+          "prompt": "Respond to God: thank Him, and ask for grace to obey."
+        }
+      ],
+      "example": {
+        "reference": "Philippians 4:6-7",
+        "observation": "God invites us to bring our concerns to Him instead of letting anxiety control us; His peace guards our hearts and minds.",
+        "application": "Instead of worrying about what I cannot control, I will take it to God in prayer and trust Him.",
+        "prayer": "Lord, teach me to trust You with every concern. Help me replace anxiety with prayer and thanksgiving. Amen."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "How many books are in the Protestant Bible?",
+      "options": [
+        "60",
+        "66",
+        "73",
+        "70"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "q2",
+      "question": "How many books are in the Old Testament?",
+      "options": [
+        "27",
+        "39",
+        "40",
+        "46"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "q3",
+      "question": "Who is traditionally associated with writing the first five books?",
+      "options": [
+        "David",
+        "Paul",
+        "Moses",
+        "Isaiah"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "q4",
+      "question": "Which book records the birth and growth of the early Church?",
+      "options": [
+        "Romans",
+        "Acts",
+        "Revelation",
+        "Hebrews"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "q5",
+      "question": "Which is the longest chapter in the Bible?",
+      "options": [
+        "Psalm 23",
+        "Psalm 91",
+        "Psalm 119",
+        "Psalm 150"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "q6",
+      "question": "Which is the shortest chapter in the Bible?",
+      "options": [
+        "Psalm 117",
+        "Psalm 1",
+        "Psalm 100",
+        "Psalm 121"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "q7",
+      "question": "Who wrote the books of Luke and Acts?",
+      "options": [
+        "Peter",
+        "John",
+        "Paul",
+        "Luke"
+      ],
+      "answerIndex": 3
+    },
+    {
+      "id": "q8",
+      "question": "Which three languages were used to write the Bible?",
+      "options": [
+        "Hebrew, Latin, Greek",
+        "Hebrew, Aramaic, Greek",
+        "Greek, Latin, Aramaic",
+        "Hebrew, Egyptian, Greek"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "q9",
+      "question": "What does 2 Timothy 3:16 say about Scripture?",
+      "options": [
+        "It is God-breathed",
+        "It is a history book only",
+        "It was written by kings",
+        "It is only for teachers"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "q10",
+      "question": "Who is at the centre of the Bible's redemptive story?",
+      "options": [
+        "Moses",
+        "David",
+        "Jesus Christ",
+        "Abraham"
+      ],
+      "answerIndex": 2
+    }
+  ]
+}

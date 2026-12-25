@@ -1,0 +1,25 @@
+{
+  "name": "deeproot-ios",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "deploy": "npm run build && npx wrangler deploy",
+    "data": "node ../tools/build-ios-data.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node tests/reader.test.mjs && node tests/study.test.mjs && node tests/stage4.test.mjs && node tests/stage5.test.mjs && node tests/stage6.test.mjs"
+  },
+  "dependencies": {
+    "@preact/signals": "^2.12.0",
+    "pdfjs-dist": "^6.5.438",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

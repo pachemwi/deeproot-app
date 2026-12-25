@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An open book with a cross above it, drawn inside the adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Left page -->
+    <path
+        android:fillColor="#FBF7EF"
+        android:pathData="M30,50 C38,46 46,46 53,50 L53,76 C46,72 38,72 30,76 Z" />
+    <!-- Right page -->
+    <path
+        android:fillColor="#F0E6D2"
+        android:pathData="M78,50 C70,46 62,46 55,50 L55,76 C62,72 70,72 78,76 Z" />
+    <!-- Cross -->
+    <path
+        android:fillColor="#E8B95A"
+        android:pathData="M52,28 L56,28 L56,34 L62,34 L62,38 L56,38 L56,46 L52,46 L52,38 L46,38 L46,34 L52,34 Z" />
+</vector>
