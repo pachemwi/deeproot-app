@@ -47,7 +47,7 @@
     <span class="for-you">For your phone</span>
     <h2>Android phones</h2>
     <p class="small">Samsung, Tecno, Itel, Infinix, Huawei and others, with Android 7 or newer.</p>
-    <a class="button" href="https://github.com/pachemwi/deeproot-app/releases/latest/download/DeeprootBibleApp.apk">Download for Android</a>
+    <a class="button" data-count="android" href="https://github.com/pachemwi/deeproot-app/releases/latest/download/DeeprootBibleApp.apk">Download for Android</a>
     <ol>
       <li>Tap <b>Download for Android</b> (about 40 MB).</li>
       <li>When it finishes, tap <b>Open</b>, or find <b>DeeprootBibleApp.apk</b> in <b>Downloads</b>.</li>
@@ -60,7 +60,7 @@
   <section class="card" id="iphone">
     <span class="for-you">For your phone</span>
     <h2>iPhone</h2>
-    <a class="button" href="https://deeproot-bible.deeproot-ios.workers.dev">Open on iPhone</a>
+    <a class="button" data-count="iphone" href="https://deeproot-bible.deeproot-ios.workers.dev">Open on iPhone</a>
     <ol>
       <li>Tap <b>Open on iPhone</b>. It must open in <b>Safari</b>.</li>
       <li>Tap the <b>Share</b> button (the square with an arrow).</li>
@@ -78,7 +78,7 @@
       <li>Chapter notes, quizzes and reading plans, including the New believer's path</li>
       <li>Memory verses, journal, highlights and Christian classics</li>
     </ul>
-    <a class="button" href="https://github.com/pachemwi/deeproot-app/releases/latest/download/Deeproot-Bible-App-Picture-Guide.pdf">Picture guide (PDF)</a>
+    <a class="button" data-count="guide" href="https://github.com/pachemwi/deeproot-app/releases/latest/download/Deeproot-Bible-App-Picture-Guide.pdf">Picture guide (PDF)</a>
   </section>
 
   <footer>
@@ -96,6 +96,19 @@
     const card = document.getElementById(mine);
     card.classList.add('mine');
     card.parentNode.insertBefore(card, document.querySelector('.card'));
+  }
+
+  // Visitor counter: adds one to a daily total (see ios/worker/index.js). Nothing about the
+  // visitor is sent or stored; "new" is counted once per phone, using a note kept on the phone.
+  const count = event => {
+    try { navigator.sendBeacon('https://deeproot-bible.deeproot-ios.workers.dev/api/hit?e=' + event); } catch (e) {}
+  };
+  count('view');
+  try {
+    if (!localStorage.getItem('deeproot-visited')) { localStorage.setItem('deeproot-visited', '1'); count('new'); }
+  } catch (e) {}
+  for (const link of document.querySelectorAll('[data-count]')) {
+    link.addEventListener('click', () => count(link.dataset.count));
   }
 </script>
 </body>

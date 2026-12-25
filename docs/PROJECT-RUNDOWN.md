@@ -74,6 +74,10 @@ An Android Bible app that works fully offline. It has four translations, verse-b
 - Young's Literal Translation was added and then taken out again at Paschal's request. Anyone who had chosen it is moved back to the King James.
 - A verse menu that did not open in the World English Bible was reported on the Samsung but could not be reproduced on the emulator. Paschal put it down to the phone.
 
+## Download page visitor counter
+
+The download page sends a count (page view, first visit on that phone, and taps on the Android, iPhone and guide buttons) to `ios/worker/index.js`, which runs on the same Cloudflare Worker as the iOS version and adds one to a daily total in the D1 database `deeproot-stats`. Nothing about the visitor is stored. Totals are at https://deeproot-bible.deeproot-ios.workers.dev/api/stats.
+
 ## Added in version 1.2.6
 
 - **Older phones:** the app now installs on Android 7.0 and 7.1 as well as Android 8 and newer (minSdk 24). Dates (`java.time`) come from core library desugaring; vibration, notification channels, audio focus and the notification settings page have Android 7 fallbacks; plain launcher icons (`res/mipmap-*dpi/ic_launcher.png`, drawn by `ios/tools/make-icons.mjs`) stand in for the adaptive icon.
