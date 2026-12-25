@@ -1,0 +1,138 @@
+{
+  "title": "Now that you are born again",
+  "subtitle": "What to do after receiving Christ",
+  "intro": [
+    "Welcome to God's family! Giving your life to Jesus is the beginning of a new journey. Just as a newborn baby needs food to grow, you now need to grow in your faith.",
+    "These steps will help you start well. Take them one at a time. You do not need to master everything today, but begin today."
+  ],
+  "steps": [
+    {
+      "title": "Be sure you are saved",
+      "paras": [
+        "You are saved by God's grace through faith in Jesus. Salvation is a gift you receive, not a reward you earn by good works, church attendance or how good you feel.",
+        "Your feelings will go up and down. Some days you will feel close to God and other days you will not. God's promise does not change with your feelings. If you have turned from your sin and trusted Jesus as your Lord and Saviour, God's Word says you have eternal life.",
+        "When doubts come, go back to what God has said, not to how you feel."
+      ],
+      "refs": ["1 John 5:11-13", "Ephesians 2:8-9", "John 10:28"],
+      "action": { "type": "memory", "ref": "1 John 5:13", "label": "Add 1 John 5:13 to memory verses" }
+    },
+    {
+      "title": "Read the Bible every day",
+      "paras": [
+        "The Bible is God's Word to you. It feeds your faith, shows you how to live and helps you know God better. Start with the Gospel of John, a little each day, then carry on through the New Testament.",
+        "Choose a set time and place, for example early in the morning before the day gets busy. Reading one short passage well is better than rushing through many chapters.",
+        "Use one of these simple methods. Write your answers in a notebook or in the app's journal."
+      ],
+      "methods": [
+        {
+          "name": "The SOAP method",
+          "points": [
+            { "label": "S, Scripture", "text": "Read the passage slowly. Write down one verse that stands out to you." },
+            { "label": "O, Observation", "text": "What does it say? Who is speaking, to whom, and what is happening?" },
+            { "label": "A, Application", "text": "What does this mean for my life today? What should I believe, change or do?" },
+            { "label": "P, Prayer", "text": "Pray about what you have read. Ask God to help you live it out." }
+          ]
+        },
+        {
+          "name": "The OIA method",
+          "points": [
+            { "label": "O, Observation", "text": "What does the passage say? Look at the people, places, words and events." },
+            { "label": "I, Interpretation", "text": "What does it mean? What did it mean to the first readers, and what does it teach about God?" },
+            { "label": "A, Application", "text": "How should I respond? Choose one thing to obey today." }
+          ]
+        }
+      ],
+      "refs": ["1 Peter 2:2", "Psalm 119:105", "Joshua 1:8"],
+      "action": { "type": "plan", "id": "newbeliever1", "label": "Start the New believer's path" }
+    },
+    {
+      "title": "Pray every day",
+      "paras": [
+        "Prayer is talking with God. You do not need special words. Speak to Him simply and honestly, as a child speaks to a loving Father.",
+        "Start with at least 10 minutes every day, and let it grow as you get used to it. The ACTS pattern gives your prayer time a simple shape:"
+      ],
+      "points": [
+        { "label": "A, Adoration (2 minutes)", "text": "Praise God for who He is: holy, loving, faithful and powerful." },
+        { "label": "C, Confession (2 minutes)", "text": "Tell God about your sins and ask for His forgiveness. He is faithful to forgive." },
+        { "label": "T, Thanksgiving (2 minutes)", "text": "Thank Him for what He has done: salvation, family, health, provision and answered prayer." },
+        { "label": "S, Supplication (4 minutes)", "text": "Bring your needs and the needs of others to God: family, friends, church, leaders and those who do not yet know Jesus." }
+      ],
+      "after": [
+        "Jesus gave us the Lord's Prayer as a pattern to follow. You can also pray through the day, in short moments, wherever you are."
+      ],
+      "refs": ["Matthew 6:9-13", "Philippians 4:6-7", "1 Thessalonians 5:17", "1 John 1:9"],
+      "action": { "type": "alarm", "label": "Set a daily prayer alarm" }
+    },
+    {
+      "title": "Go to church every Sunday and join a Bible study",
+      "paras": [
+        "God did not save you to live alone. Do not neglect meeting together with other believers. Make it your habit to attend a Bible believing church every Sunday, where Jesus is honoured and God's Word is faithfully taught.",
+        "A Bible believing church teaches that the Bible is God's Word, that Jesus is the Son of God who died for our sins and rose again, and that we are saved by grace through faith in Him. Check what you hear against the Bible, as the believers in Berea did.",
+        "Sunday worship is not enough on its own. Also join a Bible study, home group or cell group during the week. Studying the Bible with other believers helps you understand it better, gives you friends who will pray for you and keeps you growing.",
+        "At church you will worship God, hear His Word, share the Lord's Supper and serve others with the gifts God has given you."
+      ],
+      "refs": ["Hebrews 10:24-25", "Acts 2:42", "Acts 17:11", "Colossians 3:16"]
+    },
+    {
+      "title": "Find a mentor",
+      "paras": [
+        "A mentor is a mature Christian who walks with you, answers your questions, prays with you and helps you grow. Ask your pastor or church leaders to connect you with someone.",
+        "Choose someone of the same gender whose life shows the fruit of the Spirit. Meet regularly, be honest about your struggles and be ready to learn. One day you will be able to help someone else in the same way."
+      ],
+      "refs": ["2 Timothy 2:2", "Proverbs 27:17", "Titus 2:3-8"],
+      "action": { "type": "journal", "title": "Who could be my mentor?", "label": "Write in your journal: who could be my mentor?" }
+    },
+    {
+      "title": "Turn from old ways",
+      "paras": [
+        "When you came to Christ, you became a new creation. The old life has gone and a new life has begun. Now, day by day, God helps you live out that new life.",
+        "Repent of known sin. Put away habits, relationships and things that pull you away from God, such as sexual sin, drunkenness, lies, witchcraft, bitterness and dishonest gain. Where you have wronged someone, make it right if you can.",
+        "This is not about trying to earn God's love. You already have it. It is about offering your whole life to Him as a thank you, and letting His Word change the way you think."
+      ],
+      "refs": ["2 Corinthians 5:17", "Romans 12:1-2", "Ephesians 4:22-32"],
+      "action": { "type": "journal", "title": "Old ways I want to leave behind", "label": "Write a journal note about old ways to leave behind" }
+    },
+    {
+      "title": "Learn to resist temptation",
+      "paras": [
+        "Being born again does not mean you will never be tempted. Temptation may come through old habits, friendships, desires or situations. Being tempted is not a sin; giving in to it is.",
+        "Learn to recognise what usually leads you into sin: certain places, people, times of day, things you watch or moods such as loneliness, boredom or anger. Plan ahead for those moments.",
+        "Pray for strength, avoid situations that repeatedly lead you astray and use God's Word to guide your choices. Jesus answered temptation with Scripture, so memorise verses that help you stand.",
+        "If you fall, do not run from God. Confess your sin, receive His forgiveness and get up again. If you struggle, speak with a trusted, mature Christian who can pray with you and encourage you."
+      ],
+      "refs": ["1 Corinthians 10:13", "Matthew 26:41", "Matthew 4:1-11", "James 4:7"],
+      "action": { "type": "memory", "ref": "1 Corinthians 10:13", "label": "Add 1 Corinthians 10:13 to memory verses" }
+    },
+    {
+      "title": "Seek the Holy Spirit",
+      "paras": [
+        "When you believed in Jesus, the Holy Spirit came to live in you. He is your helper. He teaches you, guides you, comforts you and gives you power to live for God and to tell others about Jesus.",
+        "Ask God every day to fill you with His Spirit. Listen to His gentle leading, and obey it. As you walk with the Spirit, He grows His fruit in you: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness and self control."
+      ],
+      "refs": ["Acts 1:8", "Galatians 5:16-25", "John 14:26", "Ephesians 5:18"],
+      "action": { "type": "read", "ref": "Galatians 5", "label": "Read Galatians 5" }
+    },
+    {
+      "title": "Tell others",
+      "paras": [
+        "Share what Jesus has done for you. You do not need to be a preacher; simply tell your story: what your life was like, how you came to Jesus and how He is changing you.",
+        "Start at home, with your family and close friends. Pray for them by name, live in a way that shows Christ and invite them to church. Be patient and kind; it is God who changes hearts."
+      ],
+      "refs": ["Mark 5:19", "Romans 1:16", "Matthew 5:16", "1 Peter 3:15"],
+      "action": { "type": "share", "label": "Share these steps on WhatsApp" }
+    }
+  ],
+  "routine": {
+    "title": "A simple daily routine",
+    "intro": "Set aside time each day, ideally in the morning, and follow these five steps:",
+    "points": [
+      { "label": "Pray", "text": "Thank God and ask for His guidance for the day." },
+      { "label": "Read", "text": "Study a short Bible passage, using the SOAP or OIA method." },
+      { "label": "Reflect", "text": "Think about what you need to believe, change or practise." },
+      { "label": "Obey", "text": "Put one lesson into practice today." },
+      { "label": "Review", "text": "At the end of the day, thank God for His help and repent of any sin." }
+    ]
+  },
+  "closing": "Remember: spiritual maturity takes time. When you stumble, repent and turn back to God. Keep growing in faith, leaving old sinful habits behind and developing a life that reflects Christ.",
+  "share": "🌱 *Now that you are born again*\n\nWelcome to God's family! Here are the first steps to grow in your new life with Jesus:\n\n1. *Be sure you are saved*: by grace through faith, not feelings (1 John 5:11-13)\n2. *Read the Bible every day*: start with John, using SOAP or OIA (1 Peter 2:2)\n3. *Pray every day*: at least 10 minutes, using ACTS (Matthew 6:9-13)\n4. *Go to church every Sunday and join a Bible study* (Hebrews 10:24-25)\n5. *Find a mentor* (2 Timothy 2:2)\n6. *Turn from old ways* (2 Corinthians 5:17)\n7. *Learn to resist temptation* (1 Corinthians 10:13)\n8. *Seek the Holy Spirit* (Acts 1:8)\n9. *Tell others* (Mark 5:19)\n\n*Daily routine*: Pray, Read, Reflect, Obey, Review.\n\nRemember: spiritual maturity takes time. When you stumble, repent and turn back to God.\n\n📲 Get the free Deeproot Bible App, which works without data: https://pachemwi.github.io/deeproot-app"
+}

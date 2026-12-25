@@ -273,6 +273,7 @@ fun StudyHomeScreen(vm: AppViewModel) {
             .padding(bottom = 32.dp),
     ) {
         Text("Study", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 16.dp, bottom = 16.dp))
+        BornAgainCard(onClick = { vm.openBornAgain() })
         TipCard(vm, Modifier.padding(bottom = 16.dp))
         Card {
             DataRow("Daily devotional", if (settings.devotional == DevotionalSource.Deeproot) "Today's reading from ${settings.devotional.title}" else "A morning and an evening reading: ${settings.devotional.title}") { vm.openDevotional() }
@@ -473,6 +474,37 @@ private fun ContactRow(icon: ImageVector, label: String, value: String, onClick:
                 text = value,
                 style = MaterialTheme.typography.bodyLarge,
                 color = if (onClick != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+            )
+        }
+    }
+}
+
+/** The way into "Now that you are born again", at the top of the Study tab. */
+@Composable
+private fun BornAgainCard(onClick: () -> Unit) {
+    androidx.compose.material3.Surface(
+        onClick = onClick,
+        color = MaterialTheme.colorScheme.primaryContainer,
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
+        modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+    ) {
+        Row(Modifier.padding(16.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    "Just given your life to Christ?",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+                Text(
+                    "Start here: now that you are born again",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
+            androidx.compose.material3.Icon(
+                androidx.compose.material.icons.Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onPrimaryContainer,
             )
         }
     }

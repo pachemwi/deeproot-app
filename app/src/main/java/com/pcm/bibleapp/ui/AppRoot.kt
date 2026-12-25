@@ -71,6 +71,7 @@ fun AppRoot(vm: AppViewModel, dark: Boolean) {
         Overlay.Books -> BooksScreen(vm)
         Overlay.Pdf -> PdfScreen(vm)
         Overlay.Help -> HelpScreen(vm)
+        Overlay.BornAgain -> BornAgainScreen(vm)
         null -> Scaffold(
             bottomBar = {
                 NavigationBar {

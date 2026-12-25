@@ -115,6 +115,8 @@ for (const [src, rows] of Object.entries(devotional)) write(`devotional/${src}.j
 
 // ---- Files the Android app already keeps as JSON ----------------------------------------
 write('deeproot-devotional.json', JSON.parse(fs.readFileSync(path.join(assets, 'deeproot-devotional.json'), 'utf8')));
+// "Now that you are born again", the first steps for a new believer (Study tab).
+write('born-again.json', JSON.parse(fs.readFileSync(path.join(assets, 'born_again.json'), 'utf8')));
 const readJsonDir = dir => fs.readdirSync(path.join(assets, dir)).filter(f => f.endsWith('.json'))
   .map(f => JSON.parse(fs.readFileSync(path.join(assets, dir, f), 'utf8')));
 const idByCode = Object.fromEntries(books.map(b => [b.code, b.id]));

@@ -1,6 +1,7 @@
 // The Study tab: a "Did you know?" tip and the ways into each study tool, in the same order as
 // the Android app's Study screen.
 import { useSignal } from '@preact/signals';
+import { BornAgainCard } from './bornagain';
 import { useEffect } from 'preact/hooks';
 import { dailyData } from './daily';
 import { openOverlay, type Overlay } from './nav';
@@ -47,6 +48,7 @@ export function StudyTab() {
     <div class="screen">
       <div class="body tab-body">
         <h1 class="tab-title">Study</h1>
+        <BornAgainCard />
         <TipCard />
         <div class="card">
           <Row title="Daily devotional" open={{ kind: 'devotional' }}

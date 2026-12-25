@@ -67,7 +67,7 @@ import java.time.ZoneId
 enum class Tab(val label: String) { Bible("Bible"), Plans("Plans"), Study("Study"), Alarms("Alarms"), More("More") }
 
 /** Full-screen pages that open on top of the tabs. */
-enum class Overlay { Picker, Insights, Plan, Search, Saved, JournalEntry, Study, Dictionary, Topics, Memory, Quiz, Overview, Devotional, Settings, Journal, Books, Pdf, Help }
+enum class Overlay { Picker, Insights, Plan, Search, Saved, JournalEntry, Study, Dictionary, Topics, Memory, Quiz, Overview, Devotional, Settings, Journal, Books, Pdf, Help, BornAgain }
 
 /** Where the reader should scroll after a chapter loads; a null verse means the top. */
 class ScrollRequest(val verse: Int?)
@@ -920,6 +920,43 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val updated = Memory.reviewed(item, knew, LocalDate.now().toEpochDay())
         memoryVerses = memoryVerses.map { if (it.first == item) updated to it.second else it }
         viewModelScope.launch(Dispatchers.IO) { user.saveMemoryVerse(updated) }
+    }
+
+    /** Adds a verse given as text, such as "1 John 5:13", to the memory verses. Returns whether it is now one. */
+    fun addMemoryVerseRef(reference: String): Boolean {
+        val found = parseRef(reference) ?: return false
+        val verse = found.verse ?: return false
+        if (memoryVerses.any { it.first.bookId == found.book.id && it.first.chapter == found.chapter && it.first.verse == verse }) return true
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                val today = LocalDate.now().toEpochDay()
+                user.saveMemoryVerse(MemoryVerse(found.book.id, found.chapter, verse, System.currentTimeMillis(), 0, today, 0))
+            }
+            refreshMemoryVerses()
+        }
+        return true
+    }
+
+    fun openBornAgain() {
+        if (Overlay.BornAgain !in overlays) overlays.add(Overlay.BornAgain)
+    }
+
+    /** Opens a plan, starting it first if it has not been joined yet. */
+    fun openOrStartPlan(planId: String) {
+        val plan = Plans.all.firstOrNull { it.id == planId } ?: return
+        if (planProgress.containsKey(planId)) showPlan(planId) else startPlan(plan)
+    }
+
+    /** Leaves the open pages and shows the Alarms tab. */
+    fun showAlarms() {
+        overlays.clear()
+        tab = Tab.Alarms
+    }
+
+    /** Starts a journal entry with a title already filled in; it is kept only once it is changed. */
+    fun newJournalEntryTitled(title: String) {
+        val now = System.currentTimeMillis()
+        editJournalEntry(JournalEntry(0, now, now, title, "", null, null, null))
     }
 
     fun openMemoryVerses() {

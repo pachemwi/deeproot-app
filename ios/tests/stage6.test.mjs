@@ -3,6 +3,7 @@
 //   npm run build && npx vite preview --port 4173   (in another window)
 //   node tests/stage6.test.mjs [screenshot folder]
 import { webkit, devices } from 'playwright';
+import { readFileSync } from 'node:fs';
 
 const url = process.env.URL ?? 'http://localhost:4173/';
 const shots = process.argv[2];
@@ -87,7 +88,8 @@ let page;
     const shell = (await caches.keys()).find(n => n.startsWith('deeproot-shell-'));
     return { data: data.length, shell: shell ? (await (await caches.open(shell)).keys()).length : 0 };
   });
-  check(counts.data === 670, `all 670 data files are saved (${counts.data})`);
+  const expected = JSON.parse(readFileSync(new URL('../public/data/files.json', import.meta.url), 'utf8')).files.length;
+  check(counts.data === expected, `all ${expected} data files are saved (${counts.data})`);
   check(counts.shell > 10, `the app's own files are saved (${counts.shell})`);
 }
 

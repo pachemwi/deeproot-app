@@ -367,3 +367,19 @@ input.field { margin-top: 6px; }
 .install-card { background: var(--primary-container); color: var(--on-primary-container); border-radius: 14px; padding: 14px 16px; margin: 6px 0 10px; }
 .install-card strong { font-size: 17px; }
 .install-card ol { margin: 6px 0 0; padding-left: 20px; }
+
+/* Now that you are born again (bornagain.tsx) */
+.ba-card { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px 16px; }
+.ba-card > div { flex: 1; }
+.ba-card strong { display: block; font-size: 17px; margin-bottom: 2px; }
+.ba-card svg { width: 24px; height: 24px; flex: none; }
+.ba-title { margin-bottom: 2px; color: var(--primary); }
+.ba-para { font-size: 17px; line-height: 1.5; margin: 10px 0; }
+.ba-point { font-size: 17px; line-height: 1.5; margin: 8px 0; }
+.ba-head { align-items: center; gap: 12px; }
+.fold-head span.ba-number, .ba-number { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+.ba-step { flex: 1; text-align: left; }
+.ba-subtitle { margin: 0 0 4px; color: var(--primary); }
+.ba-closing { margin-top: 16px; }
+.dim-label { color: var(--on-surface-variant, inherit); opacity: 0.8; }
+.fold-head span.ba-step { flex: 1; }

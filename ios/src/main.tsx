@@ -1,5 +1,6 @@
 import { render } from 'preact';
 import { closeAllOverlays, openOverlay, overlays, tab, type Tab } from './nav';
+import { BornAgainPage } from './bornagain';
 import { Reader } from './reader';
 import { Picker } from './picker';
 import { StudyPage, VerseSheet, WordVersesPage } from './study';
@@ -80,6 +81,7 @@ function App() {
           case 'pdf': return <PdfPage id={o.id} />;
           case 'settings': return <SettingsPage />;
           case 'help': return <HelpPage />;
+          case 'bornagain': return <BornAgainPage />;
           default: return null;
         }
       })}

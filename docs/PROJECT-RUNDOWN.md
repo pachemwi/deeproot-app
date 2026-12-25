@@ -74,6 +74,10 @@ An Android Bible app that works fully offline. It has four translations, verse-b
 - Young's Literal Translation was added and then taken out again at Paschal's request. Anyone who had chosen it is moved back to the King James.
 - A verse menu that did not open in the World English Bible was reported on the Samsung but could not be reproduced on the emulator. Paschal put it down to the phone.
 
+## Added in version 1.2.7
+
+- **Now that you are born again:** a card at the top of the Study tab opens first steps for a new believer: nine steps (assurance, daily Bible reading with the SOAP and OIA methods, daily prayer of at least 10 minutes using ACTS, church every Sunday and a Bible study, a mentor, turning from old ways, resisting temptation, the Holy Spirit, telling others), a simple daily routine and a closing reminder. Bible references open the verses in the chosen translation; buttons add memory verses, start the New believer's path, open the alarms (Android), start journal entries and share the steps on WhatsApp. The content is `app/src/main/assets/born_again.json`, shared with the iOS version (`ios/src/bornagain.tsx`).
+
 ## Download page visitor counter
 
 The download page sends a count (page view, first visit on that phone, and taps on the Android, iPhone and guide buttons) to `ios/worker/index.js`, which runs on the same Cloudflare Worker as the iOS version and adds one to a daily total in the D1 database `deeproot-stats`. Nothing about the visitor is stored. Totals are at https://deeproot-bible.deeproot-ios.workers.dev/api/stats.

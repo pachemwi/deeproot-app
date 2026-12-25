@@ -15,8 +15,8 @@ android {
         applicationId = "com.pcm.bibleapp"
         minSdk = 24 // Android 7.0; java.time comes from desugaring below
         targetSdk = 36
-        versionCode = 10
-        versionName = "1.2.6"
+        versionCode = 11
+        versionName = "1.2.7"
     }
 
     // The signing key lives outside the project. keystore.properties (not in Git) says where it is.

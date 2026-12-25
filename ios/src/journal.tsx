@@ -56,11 +56,11 @@ export function JournalTab() {
   );
 }
 
-export function EntryPage({ id, bookId, chapter, verse }: { id: number | null; bookId: number | null; chapter: number | null; verse: number | null }) {
+export function EntryPage({ id, bookId, chapter, verse, title }: { id: number | null; bookId: number | null; chapter: number | null; verse: number | null; title?: string }) {
   // The entry being written. A new one has no id until its first word is kept.
   const entry = useSignal<JournalEntry>(
     journal.value.find(e => e.id === id)
-    ?? { id: 0, created: Date.now(), updated: Date.now(), title: '', body: '', bookId, chapter, verse },
+    ?? { id: 0, created: Date.now(), updated: Date.now(), title: title ?? '', body: '', bookId, chapter, verse },
   );
   const verseLine = useSignal<string | null>(null);
   const deleting = useSignal(false);

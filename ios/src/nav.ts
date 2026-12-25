@@ -27,14 +27,15 @@ export type Overlay =
   | { kind: 'memory' }
   | { kind: 'search'; query: string }
   | { kind: 'plan'; id: string }
-  | { kind: 'entry'; id: number | null; bookId: number | null; chapter: number | null; verse: number | null }
+  | { kind: 'entry'; id: number | null; bookId: number | null; chapter: number | null; verse: number | null; title?: string }
   | { kind: 'saved' }
   | { kind: 'books' }
   | { kind: 'book'; id: string }
   | { kind: 'section'; id: string; seq: number }
   | { kind: 'pdf'; id: string }
   | { kind: 'settings' }
-  | { kind: 'help' };
+  | { kind: 'help' }
+  | { kind: 'bornagain' };
 
 export const tab = signal<Tab>('bible');
 export const overlays = signal<Overlay[]>([]);
