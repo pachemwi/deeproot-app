@@ -7,7 +7,8 @@ import { closeAllOverlays, openOverlay, overlays, tab } from './nav';
 import { bookmarkSet, highlights, HIGHLIGHTERS, readingFromPlan, verseKey } from './userdata';
 import { returnToPlan } from './plans';
 import { isDark } from './theme';
-import { IconBack, IconClose, IconDropDown, IconInfo, IconNext, IconPrev, IconQuiz, IconSearch } from './icons';
+import { IconBack, IconClose, IconDropDown, IconInfo, IconNext, IconPlay, IconPrev, IconQuiz, IconSearch } from './icons';
+import { AudioBar, audio, hasRecording, listen } from './audio';
 import { chapterNotes, chapterQuiz, quizDetail, type ChapterNotes, type Quiz } from './notes';
 import { PreferencesMenu, TranslationMenu } from './menus';
 
@@ -231,6 +232,12 @@ export function Reader() {
         )}
       </article>
 
+      {current && hasRecording(place.bookId) && !audio.value.active && !back && (
+        <button class="fab" aria-label="Listen to this chapter, read by a human voice" onClick={() => listen(place.bookId, place.chapter)}>
+          <IconPlay />
+        </button>
+      )}
+      <AudioBar />
       {back && (
         <div class="return-bar">
           <button class="return-main" onClick={returnToPlace}><IconBack /><span>Back to {back.label}</span></button>

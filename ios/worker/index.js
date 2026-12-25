@@ -3,6 +3,8 @@
 //   POST /api/hit?e=view   counted by the page; "new" (first visit on that phone),
 //                          "android", "iphone" and "guide" (button taps) the same way
 //   GET  /api/stats        a simple table of the totals
+//   /audio/...mp3          the audio Bible's recordings, answering requests for part of a file
+//                          (Range), which Safari on iPhone needs before it will play audio
 // Everything else is the iOS app's own files, served as before.
 const EVENTS = {
   view: 'Page views',
@@ -35,9 +37,38 @@ export default {
     }
 
     if (url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404, headers: cors });
+    if (url.pathname.startsWith('/audio/') && url.pathname.endsWith('.mp3')) return recording(request, env);
     return env.ASSETS.fetch(request);
   },
 };
+
+/** A recording, or the part of it asked for with a Range header (bytes=start-end). */
+async function recording(request, env) {
+  const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('Range') ?? '');
+  const whole = await env.ASSETS.fetch(new Request(request.url, { method: 'GET' }));
+  const headers = {
+    'Content-Type': 'audio/mpeg',
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'public, max-age=604800',
+    'Access-Control-Allow-Origin': '*',
+  };
+  if (!whole.ok) return whole;
+  if (!range || (!range[1] && !range[2])) {
+    const body = request.method === 'HEAD' ? null : whole.body;
+    return new Response(body, { status: 200, headers: { ...headers, 'Content-Length': whole.headers.get('Content-Length') ?? '' } });
+  }
+  const bytes = await whole.arrayBuffer();
+  const size = bytes.byteLength;
+  let start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+  let end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+  if (start >= size || start > end) {
+    return new Response(null, { status: 416, headers: { ...headers, 'Content-Range': `bytes */${size}` } });
+  }
+  return new Response(request.method === 'HEAD' ? null : bytes.slice(start, end + 1), {
+    status: 206,
+    headers: { ...headers, 'Content-Length': String(end - start + 1), 'Content-Range': `bytes ${start}-${end}/${size}` },
+  });
+}
 
 function statsPage(rows) {
   const total = {};

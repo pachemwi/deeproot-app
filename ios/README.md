@@ -19,5 +19,8 @@ npx vite preview     # try it at http://localhost:4173
 npm run deploy       # put the new version online (needs `npx wrangler login` once)
 ```
 
-Differences from Android: no alarms, audio stops when the screen locks, and backups
-are made with a button instead of automatically.
+Differences from Android: no alarms; the audio Bible is the human-voice WEB New Testament only (no phone voice);
+and backups are made with a button instead of automatically.
+
+The recordings (`public/audio/web/`, about 290 MB) are not kept in git. Rebuild them with
+`node ../tools/build-web-audio.mjs` (needs ffmpeg) before `npm run deploy`.

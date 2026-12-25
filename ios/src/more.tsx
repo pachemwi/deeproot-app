@@ -1,5 +1,5 @@
 // The More tab: saved verses, backups, settings, the guide, and about. The same layout as the
-// Android app's More screen, without what a web app cannot do (alarms, automatic backups, audio).
+// Android app's More screen, without what a web app cannot do (alarms, automatic backups).
 import { effect, signal } from '@preact/signals';
 import { useRef } from 'preact/hooks';
 import { closeOverlay, openOverlay } from './nav';
@@ -13,6 +13,7 @@ import { IconBack, IconNext } from './icons';
 import { toast } from './toast';
 import { offline, offlineLine, saveForOffline } from './offline';
 import { InstallCard } from './install';
+import { NARRATOR } from './audio';
 
 
 const DEVELOPER_NAME = 'Paschal Mwila';
@@ -122,6 +123,7 @@ export function MoreTab() {
 
         <div class="section-label">Settings and help</div>
         <div class="card">
+          <Row title="Audio Bible" detail={`The New Testament read by ${NARRATOR}; save books to listen offline`} onClick={() => openOverlay({ kind: 'audio' })} />
           <Row title="Settings" detail="Translation, text size, font, colours and reading options" onClick={() => openOverlay({ kind: 'settings' })} />
           <Row title="How to use the app" detail="A short guide to every part of the app" onClick={() => openOverlay({ kind: 'help' })} />
         </div>
@@ -148,6 +150,8 @@ export function MoreTab() {
           CrossWire Bible Society.{'\n\n'}
           NIV, NLT, MSG, TPT, ILL15, NRSVUE, AMPC and NKJV are not held in the app: their links open BibleGateway or
           YouVersion, where their publishers make them available.{'\n\n'}
+          Audio Bible: the World English Bible New Testament read by Winfred W. Henson, from eBible.org, free to copy and
+          share.{'\n\n'}
           Devotionals: Deeproot Daily, written for this app; Scripture quoted in it is from the Berean Standard Bible
           (public domain). Morning and Evening by C. H. Spurgeon and Daily Light on the Daily Path, both public domain,
           from the CrossWire Bible Society.{'\n\n'}
@@ -248,6 +252,12 @@ const GUIDE: [string, string[]][] = [
     'Tap Summary, themes and background at the top of a chapter for its notes.',
     'At the end of a New Testament chapter, tap Chapter quiz to test what you read.',
     'Your best score is kept for each chapter. The pass mark is 70%.',
+  ]],
+  ['Listening to the Bible', [
+    'In any New Testament chapter, tap the ▶ button at the bottom right of the Bible tab.',
+    'A real person reads it: Winfred W. Henson, in the World English Bible. It carries on into the next chapter.',
+    'Use the bar that appears to pause, move chapter, change speed or set a sleep timer.',
+    'To listen without internet, save books first under More, Audio Bible.',
   ]],
   ['The Study tab', [
     'Daily devotional: Deeproot Daily, a short reading for every day of the year, with the classics Morning and Evening and Daily Light as other choices.',

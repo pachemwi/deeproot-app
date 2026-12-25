@@ -242,7 +242,7 @@ fun MoreScreen(vm: AppViewModel) {
                 "domain, from the CrossWire Bible Society.\n\n" +
                 "NIV, NLT, MSG, TPT, ILL15, NRSVUE, AMPC and NKJV are not held in the app: their links open " +
                 "BibleGateway or YouVersion, where their publishers make them available.\n\n" +
-                "Audio Bible: read aloud by this phone's own text-to-speech voice.\n\n" +
+                "Audio Bible: the World English Bible New Testament is read by Winfred W. Henson (recording from eBible.org, free to copy and share); everything else is read by this phone's own text-to-speech voice.\n\n" +
                 "Devotionals: Deeproot Daily, written for this app; Scripture quoted in it is from the Berean Standard Bible (public domain). Morning and Evening by C. H. Spurgeon and Daily Light on the Daily Path, both public " +
                 "domain, from the CrossWire Bible Society.\n\n" +
                 "Christian books: public-domain editions from the CrossWire Bible Society.\n\n" +
@@ -385,6 +385,25 @@ fun SettingsScreen(vm: AppViewModel) {
             Heading("Screen")
             Card {
                 SwitchRow("Keep the screen on while the app is open", settings.keepScreenOn) { settings.updateKeepScreenOn(it) }
+            }
+
+            Heading("Audio Bible")
+            Card {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                @Suppress("UNUSED_VARIABLE") val refresh = com.pcm.bibleapp.audio.HumanVoice.changes
+                SwitchRow("Human voice for the WEB New Testament", com.pcm.bibleapp.audio.HumanVoice.enabled(context)) {
+                    com.pcm.bibleapp.audio.HumanVoice.setEnabled(context, it)
+                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { vm.openAudioDownloads() }
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("Download for offline listening", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                }
             }
         }
     }

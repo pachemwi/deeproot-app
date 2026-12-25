@@ -1,0 +1,117 @@
+{
+ "translation": "WEB",
+ "narrator": "Winfred W. Henson",
+ "source": "https://ebible.org/eng-web/audio/",
+ "format": "mp3, mono, 22050 Hz, 32 kbps",
+ "totalBytes": 306798747,
+ "books": {
+  "40": {
+   "chapters": 28,
+   "bytes": 40454460
+  },
+  "41": {
+   "chapters": 16,
+   "bytes": 24940540
+  },
+  "42": {
+   "chapters": 24,
+   "bytes": 42526317
+  },
+  "43": {
+   "chapters": 21,
+   "bytes": 32277069
+  },
+  "44": {
+   "chapters": 28,
+   "bytes": 39076447
+  },
+  "45": {
+   "chapters": 16,
+   "bytes": 16860346
+  },
+  "46": {
+   "chapters": 16,
+   "bytes": 16130798
+  },
+  "47": {
+   "chapters": 13,
+   "bytes": 10602188
+  },
+  "48": {
+   "chapters": 6,
+   "bytes": 5305996
+  },
+  "49": {
+   "chapters": 6,
+   "bytes": 5180713
+  },
+  "50": {
+   "chapters": 4,
+   "bytes": 3749689
+  },
+  "51": {
+   "chapters": 4,
+   "bytes": 3459416
+  },
+  "52": {
+   "chapters": 5,
+   "bytes": 3183579
+  },
+  "53": {
+   "chapters": 3,
+   "bytes": 1730614
+  },
+  "54": {
+   "chapters": 6,
+   "bytes": 4229019
+  },
+  "55": {
+   "chapters": 4,
+   "bytes": 2984510
+  },
+  "56": {
+   "chapters": 3,
+   "bytes": 1791008
+  },
+  "57": {
+   "chapters": 1,
+   "bytes": 798634
+  },
+  "58": {
+   "chapters": 13,
+   "bytes": 11977377
+  },
+  "59": {
+   "chapters": 5,
+   "bytes": 4076551
+  },
+  "60": {
+   "chapters": 5,
+   "bytes": 4469850
+  },
+  "61": {
+   "chapters": 3,
+   "bytes": 2734447
+  },
+  "62": {
+   "chapters": 5,
+   "bytes": 4354076
+  },
+  "63": {
+   "chapters": 1,
+   "bytes": 528632
+  },
+  "64": {
+   "chapters": 1,
+   "bytes": 562696
+  },
+  "65": {
+   "chapters": 1,
+   "bytes": 1229131
+  },
+  "66": {
+   "chapters": 22,
+   "bytes": 21584644
+  }
+ }
+}

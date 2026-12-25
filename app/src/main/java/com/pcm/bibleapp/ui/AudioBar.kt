@@ -46,6 +46,7 @@ fun AudioBar() {
                         append("${AudioPlayer.bookName} ${AudioPlayer.chapter}")
                         if (AudioPlayer.verse > 0) append(":${AudioPlayer.verse}")
                         append("  ·  ${AudioPlayer.translation}")
+                        if (AudioPlayer.human) append("  ·  human voice")
                         if (!AudioPlayer.playing) append("  ·  paused")
                     },
                     style = MaterialTheme.typography.titleSmall,

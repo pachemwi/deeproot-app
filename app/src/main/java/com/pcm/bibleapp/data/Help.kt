@@ -60,6 +60,7 @@ object Help {
                 "Or tap a verse and choose Listen from here.",
                 "Use the bar that appears to pause, change speed or set a sleep timer.",
                 "It keeps reading with the screen off, and carries on into the next chapter.",
+                "In the WEB translation, the New Testament is read by a real person. Download books for offline listening under More, Settings, Audio Bible.",
             ),
         ),
         HelpTopic(
@@ -115,6 +116,7 @@ object Help {
         "Tap the book name at the top of the Bible tab to see the last ten passages you opened.",
         "The app can read the Bible aloud. Tap the round play button on the Bible tab.",
         "The audio Bible keeps reading with the screen off, and has a sleep timer.",
+        "Switch to WEB and press play in the New Testament to hear a real human voice instead of the phone's voice.",
         "Every chapter has a summary, its main themes and historical background. Tap the button at the top of the chapter.",
         "Every New Testament chapter ends with a quiz.",
         "Tap a verse and choose Compare translations to see it in every translation.",

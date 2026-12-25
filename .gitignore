@@ -18,3 +18,5 @@ ios/node_modules/
 ios/dist/
 ios/public/data/
 ios/.wrangler/
+# Human-voice audio built by tools/build-web-audio.mjs (about 290 MB)
+ios/public/audio/

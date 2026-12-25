@@ -5,6 +5,7 @@ import android.os.Build
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
+import android.media.MediaPlayer
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -30,8 +31,9 @@ enum class SleepTimer(val label: String, val minutes: Int) {
 }
 
 /**
- * Reads the Bible aloud with the phone's own text-to-speech voice, one verse at a time, carrying
- * on from chapter to chapter. There is one player for the whole app; its state can be watched
+ * Reads the Bible aloud, carrying on from chapter to chapter. The WEB New Testament plays a human
+ * recording ([HumanVoice]) where one can be reached; everything else uses the phone's own
+ * text-to-speech voice, one verse at a time. There is one player for the whole app; its state can be watched
  * from Compose. [AudioService] keeps it alive and shows its controls while the screen is off.
  */
 object AudioPlayer {
@@ -57,6 +59,9 @@ object AudioPlayer {
         private set
     var sleep by mutableStateOf(SleepTimer.Off)
         private set
+    /** True while the current chapter is the human recording rather than the phone's voice. */
+    var human by mutableStateOf(false)
+        private set
     /** Set when reading could not start, for example because the phone has no voice installed. */
     var error by mutableStateOf<String?>(null)
 
@@ -71,6 +76,10 @@ object AudioPlayer {
     private var verses: List<Verse> = emptyList()
     private var tts: TextToSpeech? = null
     private var ready = false
+    /** Work waiting for the phone's voice to finish starting up. */
+    private var whenReady: (() -> Unit)? = null
+    private var media: MediaPlayer? = null
+    private var mediaReady = false
     /** Raised each time the queue is rebuilt, so callbacks from an abandoned queue are ignored. */
     private var generation = 0
     private var focusRequest: AudioFocusRequest? = null
@@ -90,21 +99,97 @@ object AudioPlayer {
         active = true
         playing = true
         AudioService.start(app)
-        if (tts == null) {
-            tts = TextToSpeech(app) { status ->
-                main.post {
-                    if (status != TextToSpeech.SUCCESS) {
-                        fail("This phone has no text-to-speech voice. Install one under Settings, General management, Text-to-speech.")
-                        return@post
-                    }
-                    prepareVoice()
-                    ready = true
-                    load(targetBook, targetChapter, fromVerse)
+        load(targetBook, targetChapter, fromVerse)
+    }
+
+    /** Runs [then] once the phone's voice is ready, starting it the first time it is needed. */
+    private fun withVoice(then: () -> Unit) {
+        if (ready) return then()
+        whenReady = then
+        if (tts != null) return
+        tts = TextToSpeech(app) { status ->
+            main.post {
+                if (status != TextToSpeech.SUCCESS) {
+                    tts = null
+                    fail("This phone has no text-to-speech voice. Install one under Settings, General management, Text-to-speech.")
+                    return@post
                 }
+                prepareVoice()
+                ready = true
+                whenReady?.let { whenReady = null; if (active) it() }
             }
-        } else if (ready) {
-            load(targetBook, targetChapter, fromVerse)
         }
+    }
+
+    /** Starts the current chapter with the human recording if there is one, otherwise the phone's voice. */
+    private fun startReading() {
+        val source = HumanVoice.source(app, translation, bookId, chapter)
+        if (source != null) startHuman(source) else {
+            human = false
+            withVoice { if (playing) speakFromCurrent() }
+        }
+    }
+
+    private fun startHuman(source: String) {
+        if (!requestFocus()) {
+            pause()
+            return
+        }
+        releaseMedia()
+        tts?.stop()
+        human = true
+        verse = 0
+        val queue = ++generation
+        val player = MediaPlayer()
+        media = player
+        try {
+            player.setAudioAttributes(attributes)
+            player.setDataSource(source)
+            player.setOnPreparedListener {
+                if (queue != generation) return@setOnPreparedListener
+                mediaReady = true
+                if (playing) playMedia()
+            }
+            player.setOnCompletionListener { if (queue == generation) chapterFinished() }
+            player.setOnErrorListener { _, _, _ ->
+                if (queue == generation) {
+                    // The recording could not be reached; carry on with the phone's voice.
+                    releaseMedia()
+                    human = false
+                    error = "The recorded voice could not be loaded, so the phone's voice is reading."
+                    withVoice { if (playing) speakFromCurrent() }
+                }
+                true
+            }
+            player.prepareAsync()
+        } catch (e: Exception) {
+            releaseMedia()
+            human = false
+            withVoice { if (playing) speakFromCurrent() }
+        }
+        onChange?.invoke()
+    }
+
+    private fun playMedia() {
+        val player = media ?: return
+        player.start()
+        // Changing the speed of a paused player would start it, so it is only set once playing.
+        try {
+            player.playbackParams = player.playbackParams.setSpeed(speed)
+        } catch (e: Exception) {
+            // Some phones cannot change the speed of a recording; it plays at normal speed.
+        }
+        onChange?.invoke()
+    }
+
+    private fun releaseMedia() {
+        media?.let {
+            it.setOnCompletionListener(null)
+            it.setOnErrorListener(null)
+            it.release()
+        }
+        media = null
+        mediaReady = false
     }
 
     private fun prepareVoice() {
@@ -155,7 +240,8 @@ object AudioPlayer {
                 chapter = targetChapter
                 verses = loaded
                 verse = fromVerse?.takeIf { v -> loaded.any { it.number == v } } ?: 0
-                if (playing) speakFromCurrent() else onChange?.invoke()
+                human = HumanVoice.source(app, translation, targetBook, targetChapter) != null
+                if (playing) startReading() else onChange?.invoke()
             }
         }
     }
@@ -207,6 +293,7 @@ object AudioPlayer {
         if (autoPlay) playing = true
         generation++
         tts?.stop()
+        releaseMedia()
         load(nextBook, nextChapter, null)
     }
 
@@ -217,8 +304,13 @@ object AudioPlayer {
     fun pause() {
         if (!active) return
         playing = false
-        generation++
-        tts?.stop()
+        if (human && media != null) {
+            // A recording keeps its place, so Play carries on from where it stopped.
+            if (mediaReady && media?.isPlaying == true) media?.pause()
+        } else {
+            generation++
+            tts?.stop()
+        }
         abandonFocus()
         main.removeCallbacks(sleepNow)
         if (sleep != SleepTimer.EndOfChapter) sleep = SleepTimer.Off
@@ -226,9 +318,13 @@ object AudioPlayer {
     }
 
     fun resume() {
-        if (!active || !ready) return
+        if (!active) return
         playing = true
-        speakFromCurrent()
+        when {
+            human && media != null && mediaReady -> if (requestFocus()) playMedia() else pause()
+            human && media != null -> Unit // still loading; it starts when ready
+            else -> startReading()
+        }
     }
 
     fun toggle() = if (playing) pause() else resume()
@@ -238,6 +334,8 @@ object AudioPlayer {
         playing = false
         generation++
         tts?.stop()
+        releaseMedia()
+        human = false
         abandonFocus()
         main.removeCallbacks(sleepNow)
         sleep = SleepTimer.Off
@@ -248,8 +346,12 @@ object AudioPlayer {
     fun changeSpeed(value: Float) {
         speed = value
         if (::app.isInitialized) app.getSharedPreferences("audio", Context.MODE_PRIVATE).edit().putFloat("speed", value).apply()
+        if (human) {
+            if (playing && mediaReady) playMedia()
+            return
+        }
         // The new speed takes effect from the start of the verse being read.
-        if (playing) speakFromCurrent()
+        if (playing && ready) speakFromCurrent()
     }
 
     fun changeSleep(value: SleepTimer) {

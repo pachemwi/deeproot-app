@@ -1,6 +1,7 @@
 import { render } from 'preact';
 import { closeAllOverlays, openOverlay, overlays, tab, type Tab } from './nav';
 import { BornAgainPage } from './bornagain';
+import { AudioPage } from './audio';
 import { Reader } from './reader';
 import { Picker } from './picker';
 import { StudyPage, VerseSheet, WordVersesPage } from './study';
@@ -82,6 +83,7 @@ function App() {
           case 'settings': return <SettingsPage />;
           case 'help': return <HelpPage />;
           case 'bornagain': return <BornAgainPage />;
+          case 'audio': return <AudioPage />;
           default: return null;
         }
       })}

@@ -9,7 +9,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node tests/reader.test.mjs && node tests/study.test.mjs && node tests/stage4.test.mjs && node tests/stage5.test.mjs && node tests/stage6.test.mjs && node tests/bornagain.test.mjs"
+    "test": "node tests/reader.test.mjs && node tests/study.test.mjs && node tests/stage4.test.mjs && node tests/stage5.test.mjs && node tests/stage6.test.mjs && node tests/bornagain.test.mjs && node tests/audio.test.mjs"
   },
   "dependencies": {
     "@preact/signals": "^2.12.0",

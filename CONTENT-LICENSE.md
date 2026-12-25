@@ -27,6 +27,7 @@ These keep their own licences. They are stored in `app/src/main/assets/bible.db`
 |---|---|---|
 | King James Version, Berean Standard Bible, World English Bible, Bible in Basic English | eBible.org | Public domain |
 | Section titles | Berean Standard Bible | Public domain |
+| Audio Bible: World English Bible New Testament read by Winfred W. Henson (served from the iOS site, not stored in this repository) | eBible.org | Free to download, copy and listen to |
 | Strong's numbers and Hebrew/Greek lexicon | Open Scriptures | CC BY-SA |
 | Cross-references (Treasury of Scripture Knowledge) | OpenBible.info | CC BY |
 | Topics | OpenBible.info; Nave's Topical Bible | CC BY; public domain |

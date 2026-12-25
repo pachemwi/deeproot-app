@@ -33,7 +33,8 @@ It was made in Zambia for new believers, youth and adults.
 - **Reading plans**, including the **New believer's path** (John, the Gospels, Acts, the letters, then Proverbs, Psalms and the Old Testament).
 - **Memory verses** with daily practice, a **journal**, highlights and bookmarks.
 - **Christian classics** such as _The Pilgrim's Progress_, plus PDFs you add yourself.
-- **Audio Bible** using the phone's voice (Android), and **prayer and Bible study alarms** (Android).
+- **Audio Bible:** the World English Bible New Testament read by a real person, Winfred W. Henson, streamed or downloaded book by book for offline listening (Android and iPhone); other books and translations use the phone's voice (Android).
+- **Prayer and Bible study alarms** (Android).
 - Text size, eight fonts and two colour schemes with light and dark modes.
 - Backups to a file, which can be moved between Android and iPhone.
 

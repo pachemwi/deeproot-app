@@ -35,7 +35,8 @@ export type Overlay =
   | { kind: 'pdf'; id: string }
   | { kind: 'settings' }
   | { kind: 'help' }
-  | { kind: 'bornagain' };
+  | { kind: 'bornagain' }
+  | { kind: 'audio' };
 
 export const tab = signal<Tab>('bible');
 export const overlays = signal<Overlay[]>([]);

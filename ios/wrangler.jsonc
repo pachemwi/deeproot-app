@@ -8,8 +8,9 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    // Only the counter runs code; the app's files are served straight from storage.
-    "run_worker_first": ["/api/*"]
+    // Only the counter and the recordings (which need part-of-file answers) run code; the app's
+    // other files are served straight from storage.
+    "run_worker_first": ["/api/*", "/audio/*"]
   },
   "d1_databases": [
     { "binding": "DB", "database_name": "deeproot-stats", "database_id": "1157f739-2a54-4d63-bfe2-92e1b628a5c7" }

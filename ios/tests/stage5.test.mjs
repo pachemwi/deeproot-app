@@ -330,7 +330,7 @@ let backupText = '';
   await page.getByRole('button', { name: /How to use the app/ }).click();
   await title(page, 'How to use the app');
   const topics = await page.locator('.help-topic h3').allInnerTexts();
-  check(topics.length === 10 && topics.includes('Reading plans') && !topics.includes('Alarms'), `the guide has 10 topics, without Alarms (${topics.length})`);
+  check(topics.length === 11 && topics.includes('Reading plans') && topics.includes('Listening to the Bible') && !topics.includes('Alarms'), `the guide has 11 topics, with Listening and without Alarms (${topics.length})`);
   await shot(page, '11-help');
   await page.context().close();
 }

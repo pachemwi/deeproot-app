@@ -67,7 +67,7 @@ import java.time.ZoneId
 enum class Tab(val label: String) { Bible("Bible"), Plans("Plans"), Study("Study"), Alarms("Alarms"), More("More") }
 
 /** Full-screen pages that open on top of the tabs. */
-enum class Overlay { Picker, Insights, Plan, Search, Saved, JournalEntry, Study, Dictionary, Topics, Memory, Quiz, Overview, Devotional, Settings, Journal, Books, Pdf, Help, BornAgain }
+enum class Overlay { Picker, Insights, Plan, Search, Saved, JournalEntry, Study, Dictionary, Topics, Memory, Quiz, Overview, Devotional, Settings, Journal, Books, Pdf, Help, BornAgain, AudioDownloads }
 
 /** Where the reader should scroll after a chapter loads; a null verse means the top. */
 class ScrollRequest(val verse: Int?)
@@ -935,6 +935,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             refreshMemoryVerses()
         }
         return true
+    }
+
+    fun openAudioDownloads() {
+        if (Overlay.AudioDownloads !in overlays) overlays.add(Overlay.AudioDownloads)
     }
 
     fun openBornAgain() {

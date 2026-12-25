@@ -74,6 +74,12 @@ An Android Bible app that works fully offline. It has four translations, verse-b
 - Young's Literal Translation was added and then taken out again at Paschal's request. Anyone who had chosen it is moved back to the King James.
 - A verse menu that did not open in the World English Bible was reported on the Samsung but could not be reproduced on the emulator. Paschal put it down to the phone.
 
+## Added in version 1.2.8
+
+- **Human-voice audio Bible:** the World English Bible New Testament read by Winfred W. Henson (eBible.org, free to copy and share). `tools/build-web-audio.mjs` downloads the 260 chapters and compresses them for speech (MP3, mono, 22 kHz, 32 kbps, 293 MB in all) into `ios/public/audio/web/<book>/<chapter>.mp3`, which is not kept in git, and writes the sizes to `app/src/main/assets/web_audio.json`. The files are published with the iOS site on Cloudflare; `ios/worker/index.js` answers part-of-file (Range) requests for them, which Safari needs.
+- **Android:** in WEB, the New Testament plays the recording (`audio/HumanVoice.kt`, `audio/AudioPlayer.kt` with MediaPlayer), streamed while online or from books downloaded under More, Settings, Audio Bible (`ui/AudioDownloadsScreen.kt`); otherwise, and for every other book and translation, the phone's voice reads as before. The app now asks for internet access.
+- **iOS:** its first audio Bible (`ios/src/audio.tsx`): a play button in New Testament chapters, a control bar, and More, Audio Bible to save books for offline listening in the "deeproot-audio" cache, served by the service worker in pieces.
+
 ## Added in version 1.2.7
 
 - **Now that you are born again:** a card at the top of the Study tab opens first steps for a new believer: nine steps (assurance, daily Bible reading with the SOAP and OIA methods, daily prayer of at least 10 minutes using ACTS, church every Sunday and a Bible study, a mentor, turning from old ways, resisting temptation, the Holy Spirit, telling others), a simple daily routine and a closing reminder. Bible references open the verses in the chosen translation; buttons add memory verses, start the New believer's path, open the alarms (Android), start journal entries and share the steps on WhatsApp. The content is `app/src/main/assets/born_again.json`, shared with the iOS version (`ios/src/bornagain.tsx`).
