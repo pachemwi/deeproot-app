@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
+import androidx.core.content.ContextCompat
 import android.os.IBinder
 import com.pcm.bibleapp.MainActivity
 import com.pcm.bibleapp.R
@@ -24,12 +25,14 @@ class AudioService : Service() {
     override fun onCreate() {
         super.onCreate()
         val manager = getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(
-            NotificationChannel(CHANNEL, "Audio Bible", NotificationManager.IMPORTANCE_LOW).apply {
-                description = "Controls shown while the Bible is being read aloud"
-                lockscreenVisibility = Notification.VISIBILITY_PUBLIC
-            }
-        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            manager.createNotificationChannel(
+                NotificationChannel(CHANNEL, "Audio Bible", NotificationManager.IMPORTANCE_LOW).apply {
+                    description = "Controls shown while the Bible is being read aloud"
+                    lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+                }
+            )
+        }
         AudioPlayer.onChange = { if (AudioPlayer.active) manager.notify(NOTIFICATION_ID, build()) }
     }
 
@@ -71,7 +74,13 @@ class AudioService : Service() {
             return Notification.Action.Builder(null, label, intent).build()
         }
         val place = if (AudioPlayer.chapter == 0) "Audio Bible" else "${AudioPlayer.bookName} ${AudioPlayer.chapter}"
-        return Notification.Builder(this, CHANNEL)
+        val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Notification.Builder(this, CHANNEL)
+        } else {
+            @Suppress("DEPRECATION")
+            Notification.Builder(this).setPriority(Notification.PRIORITY_LOW)
+        }
+        return builder
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(place)
             .setContentText(if (AudioPlayer.playing) "Reading aloud  ·  ${AudioPlayer.translation}" else "Paused")
@@ -94,7 +103,7 @@ class AudioService : Service() {
         private const val ACTION_STOP = "com.pcm.bibleapp.audio.STOP"
 
         fun start(context: Context) {
-            context.startForegroundService(Intent(context, AudioService::class.java))
+            ContextCompat.startForegroundService(context, Intent(context, AudioService::class.java))
         }
 
         fun stop(context: Context) {

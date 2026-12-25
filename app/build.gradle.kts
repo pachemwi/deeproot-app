@@ -13,10 +13,10 @@ android {
 
     defaultConfig {
         applicationId = "com.pcm.bibleapp"
-        minSdk = 26
+        minSdk = 24 // Android 7.0; java.time comes from desugaring below
         targetSdk = 36
-        versionCode = 9
-        versionName = "1.2.5"
+        versionCode = 10
+        versionName = "1.2.6"
     }
 
     // The signing key lives outside the project. keystore.properties (not in Git) says where it is.
@@ -45,6 +45,8 @@ android {
     }
 
     compileOptions {
+        // Lets java.time (dates for plans, devotionals and alarms) run on Android 7.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -55,6 +57,7 @@ android {
 }
 
 dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
     implementation(platform("androidx.compose:compose-bom:2026.11.01"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")

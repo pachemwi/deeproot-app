@@ -2,7 +2,7 @@
 // ic_launcher_foreground.xml on the brown icon_background): an open book with a cross above it.
 //   node tools/make-icons.mjs
 import { webkit } from 'playwright';
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 
 const shapes = `
   <path fill="#FBF7EF" d="M30,50 C38,46 46,46 53,50 L53,76 C46,72 38,72 30,76 Z"/>
@@ -26,5 +26,17 @@ for (const [name, image, size] of [
   await page.setContent(`<style>html,body{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${image}`);
   await page.screenshot({ path: `public/icons/${name}` });
   console.log(name, size);
+}
+
+// Android 7 cannot read the adaptive launcher icon (res/mipmap-anydpi-v26), so the Android app
+// also carries plain pictures of it: a rounded square, one size per screen density.
+const rounded = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 12 80 80"><rect x="16" y="14" width="76" height="76" rx="16" fill="#5B3A1E"/>${shapes}</svg>`;
+for (const [density, size] of [['mdpi', 48], ['hdpi', 72], ['xhdpi', 96], ['xxhdpi', 144], ['xxxhdpi', 192]]) {
+  const dir = `../app/src/main/res/mipmap-${density}`;
+  mkdirSync(dir, { recursive: true });
+  await page.setViewportSize({ width: size, height: size });
+  await page.setContent(`<style>html,body{margin:0;background:transparent}svg{display:block;width:${size}px;height:${size}px}</style>${rounded}`);
+  await page.screenshot({ path: `${dir}/ic_launcher.png`, omitBackground: true });
+  console.log(`mipmap-${density}/ic_launcher.png`, size);
 }
 await browser.close();

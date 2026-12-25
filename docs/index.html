@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deeproot Bible App: free download for Android and iPhone</title>
+<meta name="description" content="A free Bible app that works without data: four translations, daily devotionals, study tools and reading plans. For Android and iPhone.">
+<meta property="og:title" content="Deeproot Bible App">
+<meta property="og:description" content="Free Bible app that works without data. Download for Android or iPhone.">
+<meta property="og:image" content="https://pachemwi.github.io/deeproot-app/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --brown: #5B3A1E; --gold: #B8862E; --paper: #FBF7EF; --card: #F3EADB; --ink: #2B2118; --dim: #6E5E4E; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.5; }
+  main { max-width: 560px; margin: 0 auto; padding: 28px 18px 40px; }
+  header { text-align: center; }
+  header img { width: 88px; height: 88px; border-radius: 20px; }
+  h1 { margin: 10px 0 2px; font-size: 1.7rem; color: var(--brown); }
+  .tagline { margin: 0; color: var(--dim); }
+  .verse { margin: 6px 0 0; font-style: italic; color: var(--dim); font-size: .95rem; }
+  .card { background: var(--card); border-radius: 16px; padding: 18px; margin-top: 18px; }
+  .card.mine { outline: 3px solid var(--gold); }
+  .card h2 { margin: 0 0 4px; font-size: 1.25rem; color: var(--brown); }
+  .for-you { display: none; font-size: .8rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: .05em; }
+  .mine .for-you { display: block; }
+  .button { display: block; text-align: center; background: var(--brown); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 14px; border-radius: 12px; margin: 12px 0; }
+  .button:active { opacity: .85; }
+  .small { font-size: .9rem; color: var(--dim); }
+  ol { padding-left: 1.3rem; margin: 8px 0 0; }
+  li { margin: 4px 0; }
+  .features { padding-left: 1.2rem; margin: 6px 0 0; }
+  a { color: var(--brown); }
+  footer { text-align: center; margin-top: 26px; font-size: .9rem; color: var(--dim); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="Deeproot Bible App icon">
+    <h1>Deeproot Bible App</h1>
+    <p class="tagline">A free Bible app that works without data</p>
+    <p class="verse">"Rooted and grounded in love." Ephesians 3:17</p>
+  </header>
+
+  <section class="card" id="android">
+    <span class="for-you">For your phone</span>
+    <h2>Android phones</h2>
+    <p class="small">Samsung, Tecno, Itel, Infinix, Huawei and others, with Android 7 or newer.</p>
+    <a class="button" href="https://github.com/pachemwi/deeproot-app/releases/latest/download/DeeprootBibleApp.apk">Download for Android</a>
+    <ol>
+      <li>Tap <b>Download for Android</b> (about 40 MB).</li>
+      <li>When it finishes, tap <b>Open</b>, or find <b>DeeprootBibleApp.apk</b> in <b>Downloads</b>.</li>
+      <li>If the phone says apps from this source are not allowed, tap <b>Settings</b>, switch on <b>Allow from this source</b>, then go back.</li>
+      <li>Tap <b>Install</b>. If Google Play Protect warns you, tap <b>More details</b>, then <b>Install anyway</b>.</li>
+    </ol>
+    <p class="small">Needs about 150 MB of free space. Already have it? Installing the new file updates it and keeps your notes.</p>
+  </section>
+
+  <section class="card" id="iphone">
+    <span class="for-you">For your phone</span>
+    <h2>iPhone</h2>
+    <a class="button" href="https://deeproot-bible.deeproot-ios.workers.dev">Open on iPhone</a>
+    <ol>
+      <li>Tap <b>Open on iPhone</b>. It must open in <b>Safari</b>.</li>
+      <li>Tap the <b>Share</b> button (the square with an arrow).</li>
+      <li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+      <li>Open <b>Deeproot</b> from your Home Screen once on Wi-Fi. It saves the Bible so it works without data.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>What is inside</h2>
+    <ul class="features">
+      <li>Four Bible translations: KJV, BSB, WEB and Basic English, with Jesus' words in red</li>
+      <li>Deeproot Daily: a devotional for every day, shared to WhatsApp in one tap</li>
+      <li>Study any verse: Hebrew and Greek words, cross-references, commentaries</li>
+      <li>Chapter notes, quizzes and reading plans, including the New believer's path</li>
+      <li>Memory verses, journal, highlights and Christian classics</li>
+    </ul>
+    <a class="button" href="https://github.com/pachemwi/deeproot-app/releases/latest/download/Deeproot-Bible-App-Picture-Guide.pdf">Picture guide (PDF)</a>
+  </section>
+
+  <footer>
+    Made by Paschal Mwila · <a href="mailto:pcmwila@gmail.com">pcmwila@gmail.com</a><br>
+    <a href="https://github.com/pachemwi/deeproot-app">Source code and older versions</a>
+  </footer>
+</main>
+<script>
+  // Put the right section first for the phone opening the page.
+  const ua = navigator.userAgent;
+  const iphone = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(ua);
+  const mine = iphone ? 'iphone' : android ? 'android' : null;
+  if (mine) {
+    const card = document.getElementById(mine);
+    card.classList.add('mine');
+    card.parentNode.insertBefore(card, document.querySelector('.card'));
+  }
+</script>
+</body>
+</html>

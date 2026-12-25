@@ -92,19 +92,13 @@ fun AlarmsScreen() {
     val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         checked++
         // Android stops showing the question after two refusals; go to the settings page instead.
-        if (!granted) {
-            context.startActivity(
-                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-            )
-        }
+        if (!granted) context.startActivity(notificationSettings(context))
     }
     val fixNotifications = {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
         } else {
-            context.startActivity(
-                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-            )
+            context.startActivity(notificationSettings(context))
         }
     }
 
@@ -308,3 +302,11 @@ private fun TimeDialog(title: String, setting: AlarmSetting, onDismiss: () -> Un
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )
 }
+
+/** The app's notification settings; on Android 7, which has no such page, the app's info page. */
+private fun notificationSettings(context: Context): Intent =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+    } else {
+        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + context.packageName))
+    }

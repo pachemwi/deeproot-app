@@ -99,8 +99,14 @@ class AlarmService : Service() {
         val device = getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator ?: return
         if (!device.hasVibrator()) return
         vibrator = device
-        @Suppress("DEPRECATION")
-        device.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 800, 800), 0), alarmAudio())
+        val pattern = longArrayOf(0, 800, 800)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            @Suppress("DEPRECATION")
+            device.vibrate(VibrationEffect.createWaveform(pattern, 0), alarmAudio())
+        } else {
+            @Suppress("DEPRECATION")
+            device.vibrate(pattern, 0, alarmAudio())
+        }
     }
 
     private fun alarmAudio(): AudioAttributes = AudioAttributes.Builder()
@@ -215,6 +221,8 @@ class AlarmService : Service() {
         }
 
         fun ensureChannels(context: Context) {
+            // Android 7 has no channels: the notifications' own settings are used instead.
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
             val manager = context.getSystemService(NotificationManager::class.java)
             // Silent channel: the service plays the sound itself so that it can loop.
             val ringing = NotificationChannel(CHANNEL_RINGING, "Alarms", NotificationManager.IMPORTANCE_HIGH).apply {

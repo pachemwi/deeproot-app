@@ -1,6 +1,7 @@
 package com.pcm.bibleapp.audio
 
 import android.content.Context
+import android.os.Build
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
@@ -264,17 +265,29 @@ object AudioPlayer {
 
     // Other sounds: stop reading for a phone call or another player, and do not talk over them.
 
+    private val focusListener = AudioManager.OnAudioFocusChangeListener { change -> if (change < 0) main.post { pause() } }
+
     private fun requestFocus(): Boolean {
         val manager = app.getSystemService(AudioManager::class.java)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            @Suppress("DEPRECATION")
+            return manager.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN) ==
+                AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+        }
         val request = focusRequest ?: AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
             .setAudioAttributes(attributes)
-            .setOnAudioFocusChangeListener({ change -> if (change < 0) main.post { pause() } }, main)
+            .setOnAudioFocusChangeListener(focusListener, main)
             .build()
             .also { focusRequest = it }
         return manager.requestAudioFocus(request) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
     }
 
     private fun abandonFocus() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            @Suppress("DEPRECATION")
+            app.getSystemService(AudioManager::class.java).abandonAudioFocus(focusListener)
+            return
+        }
         val request = focusRequest ?: return
         app.getSystemService(AudioManager::class.java).abandonAudioFocusRequest(request)
     }
