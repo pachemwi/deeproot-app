@@ -44,6 +44,10 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // The visitor counter's pages (/api/...) are not part of the app: always ask the server.
+  const scopePath = new URL(self.registration.scope).pathname;
+  if (url.pathname.startsWith(scopePath + 'api/')) return;
+
   // Opening the app: the saved page, so it starts even without internet.
   if (request.mode === 'navigate') {
     event.respondWith((async () => {

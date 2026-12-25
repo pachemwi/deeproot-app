@@ -34,6 +34,7 @@ export default {
       return new Response(statsPage(results), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
     }
 
+    if (url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404, headers: cors });
     return env.ASSETS.fetch(request);
   },
 };
