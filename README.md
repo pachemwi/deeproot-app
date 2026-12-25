@@ -17,10 +17,10 @@ It was made in Zambia for new believers, youth and adults.
 
 | Phone | How |
 |---|---|
-| **Android** | Download the latest `.apk` from [Releases](https://github.com/pachemwi/deeproot-app/releases/latest) and open it on your phone. If asked, allow installing apps from your browser or file manager. |
+| **Android** | **[Download the app (DeeprootBibleApp.apk)](https://github.com/pachemwi/deeproot-app/releases/latest/download/DeeprootBibleApp.apk)**, then open the file on your phone. If asked, allow installing apps from your browser or file manager. Older versions are under [Releases](https://github.com/pachemwi/deeproot-app/releases). |
 | **iPhone** | Open **https://deeproot-bible.deeproot-ios.workers.dev** in Safari, tap **Share**, then **Add to Home Screen**. Open it from the new icon once on Wi-Fi so it can save the Bible for offline use. |
 
-A picture guide (PDF) showing how to use the app is attached to each release.
+**[Picture guide (PDF)](https://github.com/pachemwi/deeproot-app/releases/latest/download/Deeproot-Bible-App-Picture-Guide.pdf)** showing how to use the app.
 
 ## Features
 
