@@ -31,6 +31,8 @@
   li { margin: 4px 0; }
   .features { padding-left: 1.2rem; margin: 6px 0 0; }
   a { color: var(--brown); }
+  .version { text-align: center; font-weight: 700; color: var(--brown); margin: -4px 0 8px; }
+  .news ul { padding-left: 1.2rem; margin: 6px 0 0; }
   footer { text-align: center; margin-top: 26px; font-size: .9rem; color: var(--dim); }
 </style>
 </head>
@@ -48,6 +50,7 @@
     <h2>Android phones</h2>
     <p class="small">Samsung, Tecno, Itel, Infinix, Huawei and others, with Android 7 or newer.</p>
     <a class="button" data-count="android" href="https://github.com/pachemwi/deeproot-app/releases/latest/download/DeeprootBibleApp.apk">Download for Android</a>
+    <p class="version small" data-version>Version 1.2.9 · 28 December 2026</p>
     <ol>
       <li>Tap <b>Download for Android</b> (about 40 MB).</li>
       <li>When it finishes, tap <b>Open</b>, or find <b>DeeprootBibleApp.apk</b> in <b>Downloads</b>.</li>
@@ -67,6 +70,16 @@
       <li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
       <li>Open <b>Deeproot</b> from your Home Screen once on Wi-Fi. It saves the Bible so it works without data.</li>
     </ol>
+  </section>
+
+  <section class="card news" id="news">
+    <h2 data-news-title>What is new in version 1.2.9</h2>
+    <ul data-news>
+      <li>A WhatsApp or SMS alert now lowers the reading for a moment instead of stopping it.</li>
+      <li>A phone call or voice note pauses it, and it carries on by itself afterwards.</li>
+      <li>If a human-voice recording has not started within 15 seconds on a weak connection, the phone voice reads the chapter instead.</li>
+    </ul>
+    <p class="small"><a href="https://github.com/pachemwi/deeproot-app/releases">Changes in earlier versions</a></p>
   </section>
 
   <section class="card">
@@ -98,6 +111,23 @@
     card.classList.add('mine');
     card.parentNode.insertBefore(card, document.querySelector('.card'));
   }
+
+  // Version and "What is new": read from the newest GitHub release, so the page stays current
+  // after each release. The text written above is shown if GitHub cannot be reached.
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  fetch('https://api.github.com/repos/pachemwi/deeproot-app/releases/latest')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(rel => {
+      const version = (rel.tag_name || '').replace(/^v/, '');
+      const items = (rel.body || '').split(/\r?\n/).filter(l => /^\s*[-*] /.test(l)).map(l => l.replace(/^\s*[-*] /, ''));
+      if (!version || !items.length) return;
+      const date = new Date(rel.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.querySelector('[data-version]').textContent = 'Version ' + version + ' · ' + date;
+      document.querySelector('[data-news-title]').textContent = 'What is new in version ' + version;
+      document.querySelector('[data-news]').innerHTML = items.map(i => '<li>' + inline(i) + '</li>').join('');
+    })
+    .catch(() => {});
 
   // Visitor counter: adds one to a daily total (see ios/worker/index.js). Nothing about the
   // visitor is sent or stored; "new" is counted once per phone, using a note kept on the phone.
