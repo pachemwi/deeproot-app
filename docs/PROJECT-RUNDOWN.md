@@ -74,6 +74,11 @@ An Android Bible app that works fully offline. It has four translations, verse-b
 - Young's Literal Translation was added and then taken out again at Paschal's request. Anyone who had chosen it is moved back to the King James.
 - A verse menu that did not open in the World English Bible was reported on the Samsung but could not be reproduced on the emulator. Paschal put it down to the phone.
 
+## Added in version 1.2.9
+
+- **Audio keeps going through alerts:** a notification tone (WhatsApp, SMS) now lowers the reading for a moment instead of stopping it. A phone call or voice note pauses it, and it resumes by itself afterwards. Starting music in another app still stops it.
+- **Slow connections:** if a human-voice recording has not started within 15 seconds, the app reads the chapter with the phone voice instead.
+
 ## Added in version 1.2.8
 
 - **Human-voice audio Bible:** the World English Bible New Testament read by Winfred W. Henson (eBible.org, free to copy and share). `tools/build-web-audio.mjs` downloads the 260 chapters and compresses them for speech (MP3, mono, 22 kHz, 32 kbps, 293 MB in all) into `ios/public/audio/web/<book>/<chapter>.mp3`, which is not kept in git, and writes the sizes to `app/src/main/assets/web_audio.json`. The files are published with the iOS site on Cloudflare; `ios/worker/index.js` answers part-of-file (Range) requests for them, which Safari needs.

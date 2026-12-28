@@ -80,6 +80,8 @@ object AudioPlayer {
     private var whenReady: (() -> Unit)? = null
     private var media: MediaPlayer? = null
     private var mediaReady = false
+    /** Set while paused for a short interruption (a call, a voice note), so reading carries on after it. */
+    private var interrupted = false
     /** Raised each time the queue is rebuilt, so callbacks from an abandoned queue are ignored. */
     private var generation = 0
     private var focusRequest: AudioFocusRequest? = null
@@ -152,22 +154,27 @@ object AudioPlayer {
             }
             player.setOnCompletionListener { if (queue == generation) chapterFinished() }
             player.setOnErrorListener { _, _, _ ->
-                if (queue == generation) {
-                    // The recording could not be reached; carry on with the phone's voice.
-                    releaseMedia()
-                    human = false
-                    error = "The recorded voice could not be loaded, so the phone's voice is reading."
-                    withVoice { if (playing) speakFromCurrent() }
-                }
+                if (queue == generation) useVoiceInstead()
                 true
             }
             player.prepareAsync()
+            // A connection that is on but not working can leave a recording loading for minutes.
+            main.postDelayed({ if (queue == generation && human && !mediaReady) useVoiceInstead() }, 15_000)
         } catch (e: Exception) {
             releaseMedia()
             human = false
             withVoice { if (playing) speakFromCurrent() }
         }
         onChange?.invoke()
+    }
+
+    /** The recording could not be reached, so the phone's voice reads the chapter instead. */
+    private fun useVoiceInstead() {
+        releaseMedia()
+        human = false
+        generation++
+        error = "The recorded voice could not be loaded, so the phone's voice is reading."
+        withVoice { if (playing) speakFromCurrent() }
     }
 
     private fun playMedia() {
@@ -303,6 +310,7 @@ object AudioPlayer {
 
     fun pause() {
         if (!active) return
+        interrupted = false
         playing = false
         if (human && media != null) {
             // A recording keeps its place, so Play carries on from where it stopped.
@@ -331,6 +339,7 @@ object AudioPlayer {
 
     fun stop() {
         active = false
+        interrupted = false
         playing = false
         generation++
         tts?.stop()
@@ -367,7 +376,42 @@ object AudioPlayer {
 
     // Other sounds: stop reading for a phone call or another player, and do not talk over them.
 
-    private val focusListener = AudioManager.OnAudioFocusChangeListener { change -> if (change < 0) main.post { pause() } }
+    /**
+     * What to do when another sound starts. A notification tone only asks for a moment of quiet
+     * (CAN_DUCK): the recording dips its volume and the phone's voice carries on. A call or voice
+     * note takes the sound for a while (TRANSIENT): reading pauses and carries on by itself after.
+     * Another music or video app takes it for good (LOSS): reading pauses until Play is pressed.
+     */
+    private val focusListener = AudioManager.OnAudioFocusChangeListener { change ->
+        main.post {
+            when (change) {
+                AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> media?.setVolume(0.2f, 0.2f)
+                AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> holdForInterruption()
+                AudioManager.AUDIOFOCUS_LOSS -> { interrupted = false; pause() }
+                AudioManager.AUDIOFOCUS_GAIN -> {
+                    media?.setVolume(1f, 1f)
+                    if (interrupted && active && !playing) {
+                        interrupted = false
+                        resume()
+                    }
+                }
+            }
+        }
+    }
+
+    /** Pauses for a short interruption, keeping the sleep timer and the claim on the sound. */
+    private fun holdForInterruption() {
+        if (!active || !playing) return
+        interrupted = true
+        playing = false
+        if (human && media != null) {
+            if (mediaReady && media?.isPlaying == true) media?.pause()
+        } else {
+            generation++
+            tts?.stop()
+        }
+        onChange?.invoke()
+    }
 
     private fun requestFocus(): Boolean {
         val manager = app.getSystemService(AudioManager::class.java)
