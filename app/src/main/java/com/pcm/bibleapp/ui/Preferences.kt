@@ -35,7 +35,6 @@ import androidx.compose.ui.unit.sp
 import com.pcm.bibleapp.R
 import com.pcm.bibleapp.data.DailyReading
 import com.pcm.bibleapp.data.DailyVerse
-import com.pcm.bibleapp.data.shareToWhatsApp
 import com.pcm.bibleapp.data.Palette
 import com.pcm.bibleapp.data.ReadingFont
 import com.pcm.bibleapp.data.Settings
@@ -157,6 +156,7 @@ fun VerseOfDayDialog(
     reading: DailyReading?,
     onRead: () -> Unit,
     onReadDevotional: () -> Unit,
+    onShareDevotional: (DailyReading) -> Unit,
     onClose: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -212,7 +212,7 @@ fun VerseOfDayDialog(
                     Button(onClick = onReadDevotional, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
                         Text("Read devotional")
                     }
-                    OutlinedButton(onClick = { shareToWhatsApp(context, reading.shareText()) }, modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(onClick = { onShareDevotional(reading) }, modifier = Modifier.fillMaxWidth()) {
                         Text("Share to WhatsApp")
                     }
                 }

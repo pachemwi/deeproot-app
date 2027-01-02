@@ -831,6 +831,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         return if (text.isEmpty()) null else ShownPassage(reference, text, start.book.id, start.chapter, first)
     }
 
+    /** A Deeproot Daily reading ready to send, with its Scripture written out in full. */
+    suspend fun devotionalShareText(reading: DailyReading): String {
+        val translation = settings.translation
+        val start = RefParser.parse(reading.scripture, books) ?: return reading.shareText("", translation)
+        val numbers = RefParser.verses(reading.scripture)
+            .ifEmpty { (1..(verseCounts[start.book.id to start.chapter] ?: 0)).toList() }
+        val verses = withContext(Dispatchers.IO) {
+            numbers.mapNotNull { v ->
+                bible.verseText(translation, start.book.id, start.chapter, v)?.let { if (numbers.size == 1) it else "$v  $it" }
+            }.joinToString("\n")
+        }
+        return reading.shareText(verses, translation)
+    }
+
     fun saveQuizResult(bookId: Int, targetChapter: Int, score: Int, total: Int) {
         val percent = if (total == 0) 0 else score * 100 / total
         if (book?.id == bookId && chapter == targetChapter) quizBest = maxOf(quizBest ?: 0, percent)

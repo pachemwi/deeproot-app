@@ -77,6 +77,7 @@ An Android Bible app that works fully offline. It has four translations, verse-b
 ## Added in version 1.2.10
 
 - **Verse menu buttons work when the menu is pulled up:** on phones where the menu reached the status bar, it never finished moving, and every tap was taken as a drag. The verse menu and the Hebrew and Greek word pop-up now use `AppBottomSheet`, which always stops below the status bar. The fault was reproduced in 1.2.4 and 1.2.9 on the emulator and is gone there; the fix has not yet been tried on a real phone.
+- **Shared devotionals carry the Scripture in full:** a Deeproot Daily reading sent to WhatsApp or elsewhere now has the verses written out, in the translation chosen in the app, and not only the reference. Android only; the iOS app still sends the reference alone.
 
 ## Added in version 1.2.9
 

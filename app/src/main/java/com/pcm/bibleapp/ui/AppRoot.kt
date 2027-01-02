@@ -19,16 +19,22 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import com.pcm.bibleapp.AppViewModel
 import com.pcm.bibleapp.Overlay
 import com.pcm.bibleapp.Tab
+import com.pcm.bibleapp.data.shareToWhatsApp
+import kotlinx.coroutines.launch
 
 @Composable
 fun AppRoot(vm: AppViewModel, dark: Boolean) {
     // Held here so the reading position survives visits to other tabs and pages.
     val readerListState = rememberLazyListState()
     val overlay = vm.overlays.lastOrNull()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
 
     BackHandler(enabled = overlay != null || vm.tab != Tab.Bible) {
         if (overlay != null) vm.overlays.removeAt(vm.overlays.lastIndex) else vm.tab = Tab.Bible
@@ -44,6 +50,7 @@ fun AppRoot(vm: AppViewModel, dark: Boolean) {
                 vm.showVerseOfDay = false
                 vm.openTodayReading()
             },
+            onShareDevotional = { scope.launch { shareToWhatsApp(context, vm.devotionalShareText(it)) } },
             onRead = {
                 vm.showVerseOfDay = false
                 vm.showInReader(daily.bookId, daily.chapter, daily.verse)

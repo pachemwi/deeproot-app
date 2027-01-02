@@ -30,6 +30,16 @@ object RefParser {
         return ParsedRef(book, chapter, verse)
     }
 
+    /**
+     * Every verse named after the colon, so "John 14:16–17, 26" gives 16, 17 and 26. Empty when
+     * the reference is to a whole chapter.
+     */
+    fun verses(text: String): List<Int> =
+        text.substringAfter(':', "").replace('–', '-').split(',').flatMap { part ->
+            val ends = part.split('-').map { it.trim().toIntOrNull() ?: return@flatMap emptyList() }
+            (ends.first()..ends.last()).toList()
+        }
+
     private fun findBook(raw: String, books: List<Book>): Book? {
         val typed = raw.lowercase().filter { it.isLetterOrDigit() }
         if (typed.isEmpty()) return null

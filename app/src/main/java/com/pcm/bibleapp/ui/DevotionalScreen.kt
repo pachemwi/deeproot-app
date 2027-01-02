@@ -124,14 +124,16 @@ fun DevotionalScreen(vm: AppViewModel) {
                 DailyReadingView(reading, bodySize, onOpenScripture = { scope.launch { passage = vm.passageFor(reading.scripture) } })
                 ReadButtons(vm)
                 Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Button(onClick = { shareToWhatsApp(context, reading.shareText()) }, modifier = Modifier.weight(1f)) { Text("Share to WhatsApp") }
+                    Button(onClick = { scope.launch { shareToWhatsApp(context, vm.devotionalShareText(reading)) } }, modifier = Modifier.weight(1f)) { Text("Share to WhatsApp") }
                 }
                 Row(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 24.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     OutlinedButton(onClick = { vm.journalFromDevotional(reading.scripture) }, modifier = Modifier.weight(1f)) { Text("Journal note") }
                     OutlinedButton(
                         onClick = {
-                            val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, reading.shareText())
-                            context.startActivity(Intent.createChooser(send, "Share devotional"))
+                            scope.launch {
+                                val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, vm.devotionalShareText(reading))
+                                context.startActivity(Intent.createChooser(send, "Share devotional"))
+                            }
                         },
                         modifier = Modifier.weight(1f),
                     ) { Text("Share elsewhere") }

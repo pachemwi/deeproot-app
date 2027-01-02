@@ -21,10 +21,18 @@ data class DailyReading(
     val declarations: List<String>,
     val prayer: String,
 ) {
-    /** The reading laid out for WhatsApp, where *stars* make bold and _lines_ make italics. */
-    fun shareText(): String = buildString {
+    /**
+     * The reading laid out for WhatsApp, where *stars* make bold and _lines_ make italics.
+     * [verses] is the Scripture written out, from the Bible named by [translation].
+     */
+    fun shareText(verses: String, translation: String): String = buildString {
         append("*").append(title).append("*\n")
-        append("_").append(scripture).append("_\n\n")
+        if (verses.isEmpty()) {
+            append("_").append(scripture).append("_\n\n")
+        } else {
+            append("_").append(scripture).append(" (").append(translation).append(")_\n\n")
+            append(verses).append("\n\n")
+        }
         append("*Big idea:* ").append(bigIdea).append("\n\n")
         story.forEach { append(it).append("\n\n") }
         reflection.forEach { append(it).append("\n\n") }
