@@ -38,7 +38,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material3.OutlinedButton
@@ -339,7 +338,7 @@ fun StudyScreen(vm: AppViewModel) {
     }
 
     word?.let { entry ->
-        ModalBottomSheet(onDismissRequest = { word = null }) {
+        AppBottomSheet(onDismissRequest = { word = null }) {
             WordDetail(entry) {
                 word = null
                 vm.searchStrongs(entry.id)

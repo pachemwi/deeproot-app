@@ -54,7 +54,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -368,7 +367,7 @@ fun ReaderScreen(vm: AppViewModel, listState: LazyListState, dark: Boolean) {
     val verse = selected
     if (verse != null && book != null) {
         val reference = "${book.name} ${vm.chapter}:${verse.number}"
-        ModalBottomSheet(onDismissRequest = { selected = null }) {
+        AppBottomSheet(onDismissRequest = { selected = null }) {
             VerseActions(
                 reference = reference,
                 translation = vm.settings.translation,

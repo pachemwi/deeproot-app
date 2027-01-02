@@ -74,6 +74,10 @@ An Android Bible app that works fully offline. It has four translations, verse-b
 - Young's Literal Translation was added and then taken out again at Paschal's request. Anyone who had chosen it is moved back to the King James.
 - A verse menu that did not open in the World English Bible was reported on the Samsung but could not be reproduced on the emulator. Paschal put it down to the phone.
 
+## Added in version 1.2.10
+
+- **Verse menu buttons work when the menu is pulled up:** on phones where the menu reached the status bar, it never finished moving, and every tap was taken as a drag. The verse menu and the Hebrew and Greek word pop-up now use `AppBottomSheet`, which always stops below the status bar. The fault was reproduced in 1.2.4 and 1.2.9 on the emulator and is gone there; the fix has not yet been tried on a real phone.
+
 ## Added in version 1.2.9
 
 - **Audio keeps going through alerts:** a notification tone (WhatsApp, SMS) now lowers the reading for a moment instead of stopping it. A phone call or voice note pauses it, and it resumes by itself afterwards. Starting music in another app still stops it.
